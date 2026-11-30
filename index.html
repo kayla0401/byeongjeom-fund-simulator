@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1c33">
 <title>병점복합타운 주복1블록 · 자금 전략 시뮬레이터</title>
-<meta name="description" content="병점복합타운 주복1블록 공공분양 입주자모집공고 기준 자금 전략 시뮬레이터 — 계약금·중도금·잔금, 취득세, 대출 상환액, 2026.12~2030.06 월별 현금흐름">
+<meta name="description" content="병점복합타운 주복1블록 공공분양 입주자모집공고(2026.11.26 최종) 기준 자금 전략 시뮬레이터 — 계약금·중도금·잔금, 취득세, 대출 구조, 2026.12~2030.06 월별 현금흐름">
 <style>
 :root{
   --bg:#eef2f7; --card:#ffffff;
@@ -50,7 +50,7 @@ button{font-family:inherit}
   box-shadow:0 6px 16px -12px rgba(15,23,42,.55);
 }
 .st-sum{display:flex;align-items:center;gap:10px;padding:8px 14px 3px}
-.st-type{flex:0 0 auto;min-width:0;max-width:46%;padding-right:10px;border-right:1px solid var(--line)}
+.st-type{flex:0 0 auto;min-width:0;max-width:44%;padding-right:10px;border-right:1px solid var(--line)}
 .st-type b{display:block;font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
 .st-type span{display:block;font-size:11.5px;color:var(--ink4);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-metrics{display:flex;gap:10px;flex:1 1 auto;justify-content:flex-end;min-width:0}
@@ -58,6 +58,7 @@ button{font-family:inherit}
 .st-m span{display:block;font-size:11px;font-weight:800;color:var(--ink4);white-space:nowrap}
 .st-m b{display:block;font-size:15px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
 .st-m b.ok{color:var(--ok)}
+.st-m b.warn{color:var(--amber)}
 .st-m b.bad{color:var(--bad)}
 .tabs{display:flex;gap:5px;padding:6px 10px 8px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
@@ -177,6 +178,7 @@ select{
 .priceBox .rows{margin-top:9px;display:grid;gap:5px}
 .priceBox .rows div{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink3);font-weight:600}
 .priceBox .rows b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:800}
+.priceBox .cap{font-size:11.5px;color:var(--ink4);font-weight:700;margin-top:9px;line-height:1.45}
 .badge{display:flex;align-items:flex-start;gap:7px;margin-top:12px;font-size:12.8px;font-weight:800;padding:9px 12px;border-radius:11px;line-height:1.45}
 .badge.ok{background:var(--ok-soft);color:#06603f;border:1px solid var(--ok-line)}
 .badge.bad{background:var(--bad-soft);color:#9e0f33;border:1px solid var(--bad-line)}
@@ -187,6 +189,7 @@ select{
 .info b{color:#5b3200;font-weight:900}
 .info.blue{background:#eff5ff;border-color:#cfe0fb;color:#14417e}
 .info.blue b{color:#0d3468}
+.info + .info{margin-top:8px}
 .chk{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:800;color:var(--ink2);min-height:44px;padding-top:2px;cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:#1f6feb;margin:0;flex:0 0 auto}
 .btn{
@@ -207,6 +210,18 @@ select{
 }
 .res-ctx b{color:var(--ink);font-size:14px;font-weight:900}
 .res-ctx .sep{width:1px;height:12px;background:var(--line2)}
+.vban{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  border:1.5px solid var(--line2);border-radius:14px;padding:12px 14px;margin:2px 0 12px;background:#f8fafc;
+}
+.vban .big{font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.vban .txt{font-size:13px;color:var(--ink3);font-weight:600;line-height:1.5;flex:1 1 220px;min-width:0}
+.vban.bad{border-color:var(--bad-line);background:var(--bad-soft)}
+.vban.bad .big{color:var(--bad)}
+.vban.warn{border-color:var(--amber-line);background:var(--amber-soft)}
+.vban.warn .big{color:var(--amber)}
+.vban.good{border-color:var(--ok-line);background:var(--ok-soft)}
+.vban.good .big{color:var(--ok)}
 .sumGrid{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:620px){.sumGrid{grid-template-columns:1fr 1fr}}
 @media(min-width:620px) and (max-width:1179.98px){.sumGrid>#cardC{grid-column:1/-1}}
@@ -220,14 +235,25 @@ select{
 .sumCard.good .v{color:var(--ok)}
 .sumCard.bad{border-color:var(--bad-line);background:#fff8fa}
 .sumCard.bad .v{color:var(--bad)}
+.sumCard.warn{border-color:var(--amber-line);background:#fffcf4}
+.sumCard.warn .v{color:var(--amber)}
 .pill{display:inline-block;font-size:11.5px;font-weight:900;padding:3px 8px;border-radius:7px;margin-left:6px;vertical-align:3px}
 .pill.good{background:var(--ok-soft);color:#06603f}
 .pill.bad{background:var(--bad-soft);color:#9e0f33}
+.pill.warn{background:var(--amber-soft);color:#7a4200}
 .kv{display:grid;gap:0;margin-top:14px;border-top:1px solid var(--line)}
 .kv div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid #f1f5fa;font-size:13.5px}
 .kv div span:first-child{color:var(--ink3);font-weight:600}
 .kv div b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);font-weight:800}
 .kv div b.neg{color:var(--bad)}
+.stageTbl{margin-top:14px;border:1px solid var(--line2);border-radius:13px;overflow:hidden}
+.stageTbl .srow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #f1f5fa;font-size:13px}
+.stageTbl .srow:last-child{border-bottom:0}
+.stageTbl .srow span:first-child{flex:1 1 auto;font-weight:800;color:var(--ink2)}
+.stageTbl .srow span:nth-child(2){color:var(--ink4);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stageTbl .srow b{font-size:12px;font-weight:900;padding:3px 8px;border-radius:7px;white-space:nowrap}
+.stageTbl .srow b.ok{background:var(--ok-soft);color:#06603f}
+.stageTbl .srow b.bad{background:var(--bad-soft);color:#9e0f33}
 .chart{margin-top:14px;background:#fbfdff;border:1px solid var(--line);border-radius:14px;padding:10px 8px 6px}
 .chart svg{display:block;width:100%;height:auto}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink4);padding:4px 8px 6px;font-weight:600}
@@ -252,10 +278,10 @@ select{
 .trow.head span{color:var(--ink3)}
 .trow.ev{background:#fffbf0}
 .trow.ev span:first-child{color:#8a5300}
+.trow.neg{background:#fff1f5}
 .trow.neg span:last-child{color:var(--bad);font-weight:900}
 .trow.yr{background:#eaf0f8;font-weight:900;font-size:13px}
 .trow.yr span{color:var(--ink)}
-.trow.tot{background:#f4f7fc}
 .trow.cmp{cursor:pointer;transition:.12s}
 .trow.cmp:hover{background:#eff6ff}
 .trow.cmp:active{background:#e3eeff}
@@ -263,9 +289,11 @@ select{
 .trow.cur span:first-child{color:var(--brand-dark)}
 .tnote{grid-column:1/-1;font-size:12.5px;color:var(--ink4);margin-top:3px;line-height:1.5;text-align:left;font-weight:600}
 .tnote b{color:var(--ink3);font-weight:800}
+.tnote .neg{color:var(--bad);font-weight:800}
 .unit{text-align:right;font-size:12.5px;color:var(--ink4);margin-top:8px;font-weight:600}
 .tbl-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink4);margin-top:10px;font-weight:600}
 .tbl-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid #e6d9b6;background:#fffbf0}
+.tbl-legend i.neg{border-color:var(--bad-line);background:#fff1f5}
 
 /* ── 계산 기준 ─────────────────────────────────────── */
 .assump{font-size:13.5px;color:var(--ink3);line-height:1.7;font-weight:600}
@@ -300,7 +328,7 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
 <header class="apphead">
   <div class="hd">
     <div class="hd-txt">
-      <span class="chip">2026.11.26 입주자모집공고 기준</span>
+      <span class="chip">2026.11.26 입주자모집공고(최종) 기준 · 11.30 대조</span>
       <h1>병점복합타운 주복1블록 <span>자금 전략 시뮬레이터</span></h1>
       <p>공공분양 726세대 · 계약 2027.03 · 입주 2030.06 (예정)</p>
     </div>
@@ -318,8 +346,8 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
       <span id="mbTier">—</span>
     </div>
     <div class="st-metrics">
-      <div class="st-m"><span>계약금 2027.03</span><b id="mbA">—</b></div>
-      <div class="st-m"><span>입주 2030.06</span><b id="mbB">—</b></div>
+      <div class="st-m"><span>전체 판정</span><b id="mbVerdict">—</b></div>
+      <div class="st-m"><span>최저 잔고</span><b id="mbMin">—</b></div>
     </div>
   </div>
   <nav class="tabs" id="mobTabs" role="tablist" aria-label="보기 전환">
@@ -334,7 +362,7 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
 
   <!-- ══ 왼쪽: 입력 패널 ══ -->
   <aside class="pane-input" id="paneInput" aria-label="조건 입력">
-    <div class="pane-head"><b>조건 입력</b><span>숫자를 바꾸면 右 결과가 바로 바뀝니다</span></div>
+    <div class="pane-head"><b>조건 입력</b><span>숫자를 바꾸면 오른쪽 결과가 바로 바뀝니다</span></div>
 
     <!-- 1. 타입·분양가 -->
     <section class="icard" id="sec-type">
@@ -360,6 +388,7 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
             <div><span>발코니 확장비</span><b id="rowExp">—</b></div>
             <div><span>합계(분양가+확장비)</span><b id="rowTotal">—</b></div>
           </div>
+          <div class="cap" id="priceCap"></div>
         </div>
         <div id="loanBadge" class="badge ok">—</div>
         <div id="expNote" class="hint"></div>
@@ -374,6 +403,14 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
       <div class="icard-b">
         <p class="lead">모두 직접 입력하는 값입니다. 이 브라우저에만 저장됩니다.</p>
         <div id="fundsFields"></div>
+        <label class="chk" for="bonus2030" style="margin-top:2px">
+          <input type="checkbox" id="bonus2030">
+          <span>2030년 상반기 보너스도 반영</span>
+        </label>
+        <p class="hint">끄면 2030.06 입주 달에는 보너스 없이 계산합니다.</p>
+        <div class="info blue">
+          <b>입금일과 납부일 순서</b> — 월 저축은 <b>급여일</b>에, 보증금은 <b>회수 시점 1일</b>에 들어오는 것으로 봅니다. 계약금은 2027.03.09, 중도금은 공고일(2·9월 25일), 잔금은 2030.06.25(가정)에 나갑니다. 같은 날이면 입금을 먼저 처리합니다.
+        </div>
         <div class="info blue">
           <b>청년 주택드림 대출을 노린다면</b> — 대출 실행(입주) 시점에 청약통장 잔액 <b>1,000만 원 이상 유지</b>가 필요합니다. 지금 잔액이 1,000만 원보다 적다면 월 저축에서 통장 납입분을 먼저 떼어 두세요. (세부 요건·한도는 LH 청약플러스·은행 심사 기준 확인)
         </div>
@@ -386,16 +423,16 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
         <span class="num">3</span><span>세금·부대비용·중도금</span><span class="caret" aria-hidden="true"></span>
       </button>
       <div class="icard-b">
-        <p class="lead">취득세는 85㎡ 이하 1주택 기준으로 자동 계산됩니다.</p>
+        <p class="lead">취득세는 지방세법 제11조 표준세율(85㎡ 이하 1주택)로 자동 계산합니다.</p>
 
         <h3 class="sub">취득세</h3>
         <div class="field">
           <div class="fl"><label for="taxSel">취득세율</label></div>
           <select id="taxSel" style="margin-top:6px">
-            <option value="auto">자동 (6억 이하 1.1% / 6~9억 2.1% / 9억 초과 3.1%)</option>
-            <option value="1.1">1.1% (6억 이하)</option>
-            <option value="2.1">2.1% (6억 초과~9억)</option>
-            <option value="3.1">3.1% (9억 초과)</option>
+            <option value="auto">자동 — 6억 이하 1% / 6~9억 비례 / 9억 초과 3%</option>
+            <option value="1">1% (6억 이하)</option>
+            <option value="2">2% (참고)</option>
+            <option value="3">3% (9억 초과)</option>
           </select>
           <p class="hint" id="taxHint"></p>
         </div>
@@ -406,24 +443,23 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
           </label>
           <p class="hint">본인·배우자 모두 주택을 소유한 적이 없고 요건을 갖춘 경우. 실제 감면 가능 여부·잔여 한도는 취득세 신고 시 지자체에서 확인하세요.</p>
         </div>
+        <div class="priceBox" id="taxBox">
+          <div class="rows" id="taxRows"></div>
+          <div class="cap">2026 현행 기준 추정치입니다. 2030년 입주 시 세율·감면이 바뀌면 달라집니다. 농어촌특별세는 전용 85㎡ 초과분만 해당되어 이 단지(최대 84.81㎡)는 0원으로 계산합니다.</div>
+        </div>
 
         <h3 class="sub">부대비용·예비비</h3>
         <div id="taxFields"></div>
 
         <h3 class="sub">중도금</h3>
-        <div class="seg" data-seg="midPayMode" style="margin-bottom:8px">
-          <button type="button" data-val="loan">집단대출(이자후불)</button>
-          <button type="button" data-val="cash">자기자금 납부</button>
-        </div>
         <div class="seg" data-seg="midRounds" style="margin-bottom:8px">
           <button type="button" data-val="4">공고 기준 4회(15%씩)</button>
-          <button type="button" data-val="6">6회 분할</button>
+          <button type="button" data-val="6">6회 분할(임의 가정)</button>
         </div>
-        <p class="hint" id="midHint"></p>
         <div id="midFields"></div>
-
+        <p class="hint" id="midHint"></p>
         <div class="info">
-          <b>공고상 납부 구조</b> — 계약금 10% → 중도금 각 15%씩 4회(2028.02.25 / 2028.09.25 / 2029.02.25 / 2029.09.25) → 입주 시 30%. 발코니 확장비도 같은 비율로 나눠 냅니다. LH는 중도금 집단대출 협약을 <b>추진 계획</b> 단계로 공고했으니, 실제 조건은 계약 전에 분양사무실에 확인하세요.
+          <b>공고상 납부 구조</b> — 계약금 10% → 중도금 각 15%씩 4회(2028.02.25 / 2028.09.25 / 2029.02.25 / 2029.09.25) → 잔금 30% 중 <b>주택도시기금 융자 9,000만 원</b>을 뺀 나머지를 입주 때 냅니다. 발코니 확장비도 같은 비율(10% / 15%×4 / 30%)로 나눠 냅니다. 공고는 4회이며 6회 분할은 공고에 없는 임의 가정입니다.
         </div>
       </div>
     </section>
@@ -439,9 +475,9 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
           <button type="button" data-val="80">LTV 80%</button>
         </div>
         <div class="seg" data-seg="limit" style="margin-bottom:8px">
-          <button type="button" data-val="40000">신혼 4억</button>
-          <button type="button" data-val="30000">미혼 3억</button>
-          <button type="button" data-val="none">제한없음</button>
+          <button type="button" data-val="40000">한도 4억</button>
+          <button type="button" data-val="30000">한도 3억</button>
+          <button type="button" data-val="none">한도 없음</button>
         </div>
         <div class="seg" data-seg="term" style="margin-bottom:8px">
           <button type="button" data-val="20">20년</button>
@@ -455,7 +491,7 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
         <div id="loanFields"></div>
         <div class="kv" id="loanKv"></div>
         <div class="info blue">
-          <b>대출 산정 방식</b> — LTV는 <b>분양가</b> 기준, 한도 상한은 총대출(중도금+잔금)에 적용했습니다. 중도금 대출이 한도를 먼저 차지하고, 남는 한도 안에서 잔금 몫(분양가의 30%)까지만 잔금대출로 잡습니다. 확장비는 대출 대상이 아니어서 전액 자기자금으로 계산합니다.
+          <b>대출 계산 방식</b> — LTV는 <b>분양가</b> 기준이고, 중도금 집단대출과 잔금대출을 합친 <b>은행 대출</b>에 적용합니다. 입주 때 잔금대출은 ‘중도금 대환 + 잔금’을 함께 떠안되 LTV 한도까지만 실행되고, 남는 금액은 현금으로 준비해야 합니다. 주택도시기금 융자는 정책자금으로 따로 계산하며 <b>병용·승계 가능 여부는 확인이 필요</b>합니다. 확장비는 대출 대상이 아니어서 전액 자기자금입니다.
         </div>
       </div>
     </section>
@@ -467,7 +503,7 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
   <div class="pane-result">
     <div class="rtabs" id="deskTabs" role="tablist" aria-label="결과 보기 전환">
       <button type="button" role="tab" data-tab="result">요약·그래프</button>
-      <button type="button" role="tab" data-tab="table">43개월 월별 표</button>
+      <button type="button" role="tab" data-tab="table">월별 표</button>
       <button type="button" role="tab" data-tab="compare">타입별 비교</button>
       <button type="button" role="tab" data-tab="basis">계산 기준</button>
     </div>
@@ -478,6 +514,12 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
         <div class="res-ctx">
           <b id="ctxType">—</b><span class="sep"></span><span id="ctxPrice">—</span><span class="sep"></span><span id="ctxTier">—</span>
         </div>
+
+        <div class="vban" id="vban">
+          <span class="big" id="vLabel">—</span>
+          <span class="txt" id="vText">—</span>
+        </div>
+
         <div class="sumGrid">
           <div class="sumCard" id="cardA">
             <div class="k">2027.03 계약금</div>
@@ -485,18 +527,21 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
             <div class="s" id="aSub">—</div>
           </div>
           <div class="sumCard" id="cardB">
-            <div class="k">2030.06 입주 자금</div>
+            <div class="k">2030.06 입주 잔금</div>
             <div class="v" id="bVerdict">—</div>
             <div class="s" id="bSub">—</div>
           </div>
           <div class="sumCard" id="cardC">
-            <div class="k">부족분 메우기</div>
+            <div class="k">전체 자금 판정</div>
             <div class="v" id="cVerdict">—</div>
             <div class="s" id="cSub">—</div>
           </div>
         </div>
+
         <div class="kv" id="kv"></div>
+        <div class="stageTbl" id="stageTbl"></div>
         <div id="needMore"></div>
+        <div id="warns"></div>
         <div class="chart" id="chartBox"></div>
         <button class="basis-link" id="toBasis" type="button">계산 가정과 출처 보기</button>
       </div>
@@ -505,12 +550,12 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
     <!-- 월별 표 -->
     <section class="view" id="view-table" role="tabpanel">
       <div class="rcard">
-        <h2><span class="dot"></span>2026.12 ~ 2030.06 현금흐름</h2>
-        <p class="sub">매달 저축액이 쌓이고, 납부일마다 돈이 나갑니다. 잔고가 0 아래로 내려가는 달이 부족한 달입니다.</p>
+        <h2><span class="dot"></span><span id="tblTitle">2026.12 ~ 2030.06 현금흐름</span></h2>
+        <p class="sub">매달 저축액이 급여일에 들어오고, 납부일마다 돈이 나갑니다. 납부 직후 잔고가 한 번이라도 0 아래로 내려가면 자금 부족입니다.</p>
         <div class="tbl-scroll">
           <div class="tbl" id="tbl"></div>
         </div>
-        <div class="tbl-legend"><span><i></i>납부 이벤트가 있는 달</span><span>단위: 만원 · 입금/납부/잔고</span></div>
+        <div class="tbl-legend"><span><i></i>납부 이벤트가 있는 달</span><span><i class="neg"></i>잔고가 마이너스인 달</span><span>단위: 만원 · 입금/납부/잔고</span></div>
       </div>
     </section>
 
@@ -520,7 +565,7 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
         <h2><span class="dot"></span>타입별 비교</h2>
         <p class="sub">지금 입력한 자금·대출 조건 그대로, 타입만 바꿨을 때의 결과입니다. <b>줄을 누르면 그 타입으로 바로 전환</b>됩니다.</p>
         <div class="tbl" id="cmp"></div>
-        <p class="unit">단위: 만원 · 잔고는 2030.06 입주 납부 후 · 가격대 <span id="cmpTier"></span></p>
+        <p class="unit">단위: 만원 · 최저 잔고는 기간 중 가장 낮은 납부 직후 잔고 · 가격대 <span id="cmpTier"></span></p>
       </div>
     </section>
 
@@ -530,18 +575,20 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
         <h2><span class="dot"></span>계산 가정과 출처</h2>
         <div class="assump" style="margin-top:10px">
           <ul>
-            <li><b>분양가</b> — 2026.11.26 LH 입주자모집공고 층별 공급금액(최저~최고)과 타입별 평균가. 확장비는 공고문 7~8쪽 금액.</li>
-            <li><b>납부 일정</b> — 계약 2027.03(10%), 중도금 4회 각 15%(2028.02.25 / 2028.09.25 / 2029.02.25 / 2029.09.25), 잔금 30%는 2030.06 입주 시. 6회 분할을 고르면 2027.09부터 6개월 간격으로 임의 배분합니다.</li>
-            <li><b>저축</b> — 2026.12부터 2030.06까지 매달 반영, 연간 보너스는 매년 12월과 2030.06에 넣었습니다(연간 금액을 반으로 나누지 않고 그대로 1회 반영).</li>
-            <li><b>취득세</b> — 과세표준을 분양가+확장비로 보고 85㎡ 이하 1주택 세율(1%+지방교육세 0.1%)을 적용했습니다. 6억 초과 구간은 2.1%. 농어촌특별세는 전용 85㎡ 초과분에만 붙어 이 단지(최대 84.81㎡)는 해당 없음으로 봤습니다.</li>
-            <li><b>중도금 이자</b> — 이자후불제로 보고, 회차별 실행액에 대해 실행일~2030.06까지 단리(연 금리 기준)로 계산해 입주 때 한 번에 내는 것으로 반영했습니다.</li>
-            <li><b>주택도시기금 융자</b> — 공고 예시(84A 최고가 기준 잔금 30% 중 9,000만 원)는 참고값입니다. 기본값은 0으로 두고 직접 입력할 때만 대출로 잡습니다.</li>
-            <li><b>미반영</b> — 선택품목(시스템에어컨 등 유상옵션), 관리비·보증금, 기존 주거비, 금리 변동, 중도금 대출의 실제 한도·금리, DSR 심사는 넣지 않았습니다.</li>
+            <li><b>공고</b> — LH청약플러스 병점복합타운 주복1블록 공공분양 입주자모집공고(2026.11.26, 주택관리번호 2026000611). <b>2026-11-30 확인 결과 공고상태 ‘공고중’이며 정정공고는 없습니다.</b> 공고문 파일명은 ‘(최종)’이고, 공고내용에 780세대 중 726세대 공공분양·54호실 오피스텔(12월 말 별도 공고) 문구가 들어 있습니다.</li>
+            <li><b>분양가</b> — 공고문 5~6쪽 층별 공급금액(최저~최고)과 LH 평균분양가격. 확장비는 7~8쪽 기본형 금액(단위 천원)을 만원으로 환산했습니다.</li>
+            <li><b>납부 일정</b> — 계약 2027.03.09~03.12(전자계약 3.09~3.10), 중도금 4회 각 15%(2028.02.25 / 2028.09.25 / 2029.02.25 / 2029.09.25), 잔금 30% 중 주택도시기금 융자 9,000만 원을 제외한 나머지를 입주(2030.06) 시. 6회 분할은 공고에 없는 임의 가정입니다.</li>
+            <li><b>주택도시기금 융자</b> — 공고 5~6쪽 ‘융자금(주택도시기금)’란에 <b>전 타입 9,000만 원</b>으로 기재되어 있습니다. 기금 규정에 따라 당초 대출조건 범위 내 대환은 가능하나 분할 상환·대환은 불가하다고 안내되어 있습니다.</li>
+            <li><b>취득세</b> — 지방세법 제11조 제1항 제8호 표준세율(6억 이하 1%, 6억 초과~9억 이하 1%+(취득가액−6억)/3억×2%, 9억 초과 3%)을 분양가+확장비에 적용하고, 지방교육세는 취득세액의 10%로 계산했습니다. 생애최초 감면은 취득세액에서 최대 200만 원을 공제하며, 지방교육세는 감면 전 취득세액 기준입니다(감면 범위는 관할 지자체 확인 필요). 2026년 현행 기준 추정치로 2030년 입주 시점 세율은 달라질 수 있습니다.</li>
+            <li><b>대출</b> — 중도금 집단대출은 분양가의 60% 범위에서 입력 비율만큼, 잔금대출은 LTV 한도 안에서 ‘중도금 대환+잔금’까지로 계산합니다. 다만 공고 1쪽은 중도금 집단대출을 <b>협약 추진 계획</b> 단계로만 안내하며, 기금 융자 병용·승계, 실제 DSR·한도 심사는 확인이 필요한 가정입니다.</li>
+            <li><b>평균가</b> — 타입별 ‘평균분양가격’은 LH 공고 표기값입니다. 층별 공급금액의 단순·가중 평균 여부는 공고에 명시되어 있지 않아 그대로 인용했습니다.</li>
+            <li><b>미반영</b> — 선택품목(시스템에어컨 등 유상옵션), 관리비예치금, 기존 주거비, 금리 변동, 중도금 대출의 실제 금리·한도, DSR 심사, 입주 지연·보증금 반환 지연.</li>
             <li><b>이 앱은 참고용 계산기</b>입니다. 계약·대출·세금 판단은 공고문 원문과 LH 분양사무실(031-8077-7989), 은행·세무 상담으로 확정하세요.</li>
           </ul>
           <div class="links">자료 링크 —<br>
-            <a href="https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000611&amp;pblancNo=2026000611" target="_blank" rel="noopener">청약홈 공고 상세</a> ·
-            <a href="https://apply.lh.or.kr" target="_blank" rel="noopener">LH 청약플러스</a> ·
+            <a href="https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=05&ccrCnntSysDsCd=02&mi=1027&panId=0000061217&uppAisTpCd=05" target="_blank" rel="noopener">LH청약플러스 공고 상세</a> ·
+            <a href="https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69618419" target="_blank" rel="noopener">공고문(최종) PDF</a> ·
+            <a href="https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000611&amp;pblancNo=2026000611" target="_blank" rel="noopener">청약홈 공고</a> ·
             <a href="https://www.lhbj-jb1.co.kr/" target="_blank" rel="noopener">단지 분양 홈페이지</a>
           </div>
         </div>
@@ -553,64 +600,19 @@ noscript{display:block;padding:14px;background:#fff3cd;color:#6b4a00;font-size:1
 
 <footer>
   개인정보를 받지 않습니다. 입력값은 이 기기의 브라우저(localStorage)에만 저장됩니다.<br>
-  자료: <b>LH 병점복합타운 주복1블록 입주자모집공고(2026.11.26)</b> 공급금액·납부일정 기준
+  자료: <b>LH 병점복합타운 주복1블록 입주자모집공고(2026.11.26 최종)</b> 공급금액·납부일정 기준 · 2026-11-30 대조
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>이 계산기는 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜고 다시 열어 주세요.</noscript>
 
+<script src="src/engine.js"></script>
 <script>
 (function(){
 'use strict';
-
-/* ── 데이터: 공고문 실측(단위 만원) ───────────────────────────── */
-var TYPES = {
-  '61A': {min:47114, avg:49566, max:50089, exp:409.4, area:61.98, hh:36},
-  '63A': {min:48520, avg:51045, max:51584, exp:647.7, area:63.83, hh:54},
-  '65A': {min:50161, avg:52856, max:53858, exp:643.9, area:65.99, hh:78},
-  '66A': {min:50906, avg:53614, max:54657, exp:643.2, area:66.97, hh:38},
-  '71A': {min:53488, avg:57549, max:58665, exp:625.3, area:71.88, hh:119},
-  '72A': {min:54307, avg:58394, max:59562, exp:640.4, area:72.98, hh:120},
-  '72B': {min:54307, avg:58394, max:59562, exp:513.0, area:72.98, hh:120},
-  '73A': {min:55059, avg:59239, max:60388, exp:645.8, area:73.99, hh:119},
-  '84A': {min:63110, avg:67731, max:69218, exp:703.8, area:84.81, hh:42}
-};
-var ORDER = ['61A','63A','65A','66A','71A','72A','72B','73A','84A'];
-var TIER_LABEL = {min:'최저가', avg:'평균가', max:'최고가'};
-var MID_DATES = {
-  '4': ['2028-02','2028-09','2029-02','2029-09'],
-  '6': ['2027-09','2028-03','2028-09','2029-03','2029-09','2030-03']
-};
-var END_Y = 2030, END_M = 6;
-
-/* 입력 필드 정의 (모두 만원 단위) */
-var FIELDS = [
-  {id:'cash',    sec:'funds', label:'현재 보유 현금', hint:'예·적금, 회수 예정 전세보증금 등', min:0, max:30000, step:100},
-  {id:'extra',   sec:'funds', label:'2027.03까지 추가 조달', hint:'상여금·지원금 등 계약 전에 확보 가능한 돈', min:0, max:10000, step:100},
-  {id:'monthly', sec:'funds', label:'두 분 합산 월 저축액', hint:'매달 적립할 수 있는 금액', min:0, max:1000, step:10},
-  {id:'bonus',   sec:'funds', label:'연간 보너스·추가 적립', hint:'매년 12월, 2030년은 6월에 반영', min:0, max:5000, step:100},
-  {id:'fees',    sec:'tax',   label:'등기·법무사·인지세 등', hint:'부대비용', min:0, max:2000, step:10},
-  {id:'reserve', sec:'tax',   label:'인테리어·가전·이사 예비비', hint:'입주 때 쓸 돈', min:0, max:5000, step:100},
-  {id:'midRate', sec:'mid',   label:'중도금 대출 금리', hint:'이자후불제, 연 %', min:0, max:8, step:0.1, unit:'%'},
-  {id:'rate',    sec:'loan',  label:'잔금 대출 금리', hint:'연 % (입주 후 상환에 적용)', min:1, max:8, step:0.1, unit:'%'},
-  {id:'fundLoan',sec:'loan',  label:'주택도시기금 융자(선택)', hint:'공고 예시 9,000만원(84A 최고가) — 실제 조건은 LH 확인', min:0, max:10000, step:100}
-];
-
-var DEF = {
-  type:'65A', tier:'avg',
-  cash:5000, extra:2000, monthly:150, bonus:1200,
-  taxSel:'auto', firstHome:false,
-  fees:200, reserve:1200,
-  midPayMode:'loan', midRounds:'4', midRate:4.5,
-  ltv:'70', limit:'40000', term:'30', rep:'eq', rate:3.5, fundLoan:0
-};
-
-var LS_KEY = 'byeongjeom-fund-sim-v2';
-var S = load();
+var E = window.BJS;
 
 /* ── 유틸 ───────────────────────────────────────────────── */
-function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
-function num(v){ var n = Number(v); return isFinite(n) ? n : 0; }
 function fmt(v){ // 만원 → '5억 3,858만'
   var neg = v < 0; v = Math.abs(v);
   var eok = Math.floor(v/10000);
@@ -623,190 +625,38 @@ function fmt(v){ // 만원 → '5억 3,858만'
 }
 function won(v){ return fmt(v) + '원'; }
 function plain(v){ return Math.round(v).toLocaleString('ko-KR'); }
-function fmtShort(v){ // 컴팩트 요약용: '3,450만' / '1.2억'
+function fmtShort(v){ // '3,450만' / '1.2억'
   var a = Math.abs(v);
   if (a >= 10000){ var e = a/10000; return (e >= 10 ? Math.round(e) : Math.round(e*10)/10) + '억'; }
   return Math.round(a).toLocaleString('ko-KR') + '만';
 }
-function keyOf(y,m){ return y + '-' + (m < 10 ? '0' + m : '' + m); }
-function monthsToEnd(key){
-  var p = key.split('-'), y = +p[0], m = +p[1];
-  return (END_Y - y)*12 + (END_M - m);
-}
-
-/* ── 상태 저장 ──────────────────────────────────────────── */
-function load(){
-  var base = {};
-  for (var k in DEF) base[k] = DEF[k];
-  try{
-    var raw = window.localStorage.getItem(LS_KEY);
-    if (!raw) return base;
-    var o = JSON.parse(raw);
-    for (var key in DEF){
-      if (o && Object.prototype.hasOwnProperty.call(o, key)){
-        if (typeof DEF[key] === 'number') base[key] = num(o[key]);
-        else base[key] = String(o[key]);
-      }
-    }
-    if (!TYPES[base.type]) base.type = DEF.type;
-    if (['min','avg','max'].indexOf(base.tier) < 0) base.tier = DEF.tier;
-    if (['4','6'].indexOf(base.midRounds) < 0) base.midRounds = DEF.midRounds;
-    if (['loan','cash'].indexOf(base.midPayMode) < 0) base.midPayMode = DEF.midPayMode;
-    if (['70','80'].indexOf(base.ltv) < 0) base.ltv = DEF.ltv;
-    if (['40000','30000','none'].indexOf(base.limit) < 0) base.limit = DEF.limit;
-    if (['20','30','40'].indexOf(base.term) < 0) base.term = DEF.term;
-    if (['eq','pp'].indexOf(base.rep) < 0) base.rep = DEF.rep;
-    if (['auto','1.1','2.1','3.1'].indexOf(base.taxSel) < 0) base.taxSel = DEF.taxSel;
-  }catch(e){ /* 저장값이 깨졌으면 기본값 */ }
-  return base;
-}
-function save(){
-  try{ window.localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){}
-}
-
-/* ── 계산 ──────────────────────────────────────────────── */
-function compute(){
-  var t = TYPES[S.type];
-  var price = S.tier === 'min' ? t.min : (S.tier === 'max' ? t.max : t.avg);
-  var exp = t.exp;
-  var total = price + exp;
-
-  var rounds = S.midRounds;
-  var midDates = MID_DATES[rounds];
-  var limit = S.limit === 'none' ? Infinity : num(S.limit);
-  var ltv = num(S.ltv);
-
-  var allowed = Math.min(price * ltv/100, limit);
-  var midLoan = S.midPayMode === 'loan' ? Math.min(price * 0.6, allowed) : 0;
-  var midSelfPrice = price * 0.6 - midLoan;
-  var midCash = (midSelfPrice + exp * 0.6) / rounds;
-
-  var tranche = midLoan / rounds;
-  var midInterest = 0;
-  for (var i = 0; i < midDates.length; i++){
-    midInterest += tranche * (num(S.midRate)/100) * monthsToEnd(midDates[i]) / 12;
-  }
-
-  var balLoan = Math.max(0, Math.min(allowed - midLoan, price * 0.30));
-  var fundLoan = Math.max(0, Math.min(num(S.fundLoan), price * 0.30 - balLoan));
-  var debt = midLoan + balLoan + fundLoan;
-
-  /* 취득세 */
-  var taxBase = price + exp;
-  var autoRate = taxBase <= 60000 ? 1.1 : (taxBase <= 90000 ? 2.1 : 3.1);
-  var taxRate = S.taxSel === 'auto' ? autoRate : num(S.taxSel);
-  var tax = taxBase * taxRate / 100;
-  var taxCut = S.firstHome ? Math.min(200, tax) : 0;
-  tax = Math.max(0, tax - taxCut);
-
-  var contract = total * 0.10;
-  var moveInCash = price * 0.30 + exp * 0.30 - balLoan - fundLoan;
-  var moveInAll = moveInCash + tax + num(S.fees) + midInterest + num(S.reserve);
-  var cashNeed = contract + midCash * rounds + moveInAll;
-
-  var pay = repayment(debt, num(S.rate), num(S.term), S.rep);
-
-  return {
-    t:t, price:price, exp:exp, total:total, rounds:rounds,
-    midDates:midDates, midLoan:midLoan, midCash:midCash, midInterest:midInterest,
-    balLoan:balLoan, fundLoan:fundLoan, debt:debt,
-    taxBase:taxBase, taxRate:taxRate, tax:tax, taxCut:taxCut, autoRate:autoRate,
-    contract:contract, moveInCash:moveInCash, moveInAll:moveInAll, cashNeed:cashNeed,
-    pay:pay, ltv:ltv, allowed:allowed
-  };
-}
-
-function repayment(debt, annual, years, method){
-  if (!(debt > 0)) return {first:0, last:0, totalInterest:0, monthly:0};
-  var r = annual/100/12, n = Math.round(years*12);
-  if (method === 'pp'){
-    var principal = debt/n;
-    var totalInterest = r * debt * (n+1) / 2;
-    return {first: principal + debt*r, last: principal + principal*r, totalInterest: totalInterest, monthly: principal + totalInterest/n};
-  }
-  var m = r === 0 ? debt/n : debt * r / (1 - Math.pow(1+r, -n));
-  return {first: m, last: m, totalInterest: m*n - debt, monthly: m};
-}
-
-/* 월별 타임라인 */
-function timeline(c, monthly){
-  var recs = [];
-  var bal = num(S.cash);
-  var y = 2026, m = 12;
-  var monthlySave = (monthly === undefined) ? num(S.monthly) : monthly;
-  var savCum = 0;
-
-  while (y < END_Y || (y === END_Y && m <= END_M)){
-    var key = keyOf(y,m);
-    var inflow = monthlySave;
-    var notes = [];
-    if (m === 12) { inflow += num(S.bonus); notes.push('연 추가 적립'); }
-    if (y === END_Y && m === END_M){ inflow += num(S.bonus); notes.push('2030 상반기 추가 적립'); }
-    savCum += monthlySave + (m === 12 || (y === END_Y && m === END_M) ? num(S.bonus) : 0);
-
-    var out = 0, desc = '', ev = false;
-
-    if (key === '2027-03'){
-      inflow += num(S.extra);
-      out += c.contract;
-      ev = true;
-      desc = '계약금 10% + 확장비 10%';
-      if (num(S.extra) > 0) desc += ' · 추가 조달 +' + plain(num(S.extra)) + '만';
-    }
-
-    var idx = c.midDates.indexOf(key);
-    if (idx >= 0){
-      out += c.midCash;
-      ev = true;
-      var pct = (S.midRounds === '4' ? 15 : 10);
-      desc = '중도금 ' + (idx+1) + '차 (' + pct + '%)';
-      if (S.midPayMode === 'loan') desc += ' · 확장비 몫 현금';
-      else desc += ' · 자기자금';
-    }
-
-    if (y === END_Y && m === END_M){
-      out += c.moveInAll;
-      ev = true;
-      var d = '잔금 30% ' + plain(c.moveInCash) + '만';
-      if (c.tax > 0) d += ' + 취득세 ' + plain(c.tax) + '만';
-      if (num(S.fees) > 0) d += ' + 부대비용 ' + plain(num(S.fees)) + '만';
-      if (c.midInterest > 0) d += ' + 중도금 이자 ' + plain(c.midInterest) + '만';
-      if (num(S.reserve) > 0) d += ' + 예비비 ' + plain(num(S.reserve)) + '만';
-      desc = d;
-    }
-
-    bal = bal + inflow - out;
-    recs.push({y:y, m:m, key:key, inflow:inflow, out:out, bal:bal, desc:desc, ev:ev, notes:notes, sav:savCum});
-
-    m++; if (m > 12){ m = 1; y++; }
-  }
-  return recs;
-}
-
-function extraMonthlyNeeded(c){
-  var recs = timeline(c);
-  var minBal = Infinity;
-  recs.forEach(function(r){ if (r.bal < minBal) minBal = r.bal; });
-  if (minBal >= -0.5) return 0;
-  var lo = 0, hi = 2000;
-  for (var i = 0; i < 40; i++){
-    var mid = (lo + hi)/2;
-    var rs = timeline(c, num(S.monthly) + mid);
-    var mn = Infinity;
-    rs.forEach(function(r){ if (r.bal < mn) mn = r.bal; });
-    if (mn >= -0.5) hi = mid; else lo = mid;
-  }
-  return hi;
-}
-
-/* ── 화면 그리기 ─────────────────────────────────────────── */
+function signed(v){ return (v >= 0 ? '+' : '') + plain(v); }
+function dateLabel(ym, day){ return ym.replace('-', '.') + '.' + (day < 10 ? '0' + day : day); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 var $ = function(id){ return document.getElementById(id); };
+
+/* ── 상태 ──────────────────────────────────────────────── */
+var S = E.loadState(window.localStorage);
+function save(){ E.saveState(window.localStorage, S); }
+
+/* ── 입력 UI ───────────────────────────────────────────── */
+var FIELD_MAP = {}, SEL_MAP = {};
+E.FIELDS.forEach(function(f){ FIELD_MAP[f.id] = f; });
+E.SELECTS.forEach(function(f){ SEL_MAP[f.id] = f; });
+
+var INPUT_SEQ = [
+  ['num','cash'], ['num','deposit'], ['sel','depositYM'], ['num','extra'],
+  ['num','monthly'], ['sel','salaryDay'], ['num','bonus'],
+  ['num','fees'], ['num','reserve'],
+  ['num','midLoanPct'], ['num','midRate'],
+  ['num','rate'], ['num','fundLoan']
+];
 
 function buildTypeSelect(){
   var sel = $('typeSel');
   sel.innerHTML = '';
-  ORDER.forEach(function(k){
-    var t = TYPES[k];
+  E.ORDER.forEach(function(k){
+    var t = E.TYPES[k];
     var o = document.createElement('option');
     o.value = k;
     o.textContent = k + ' · ' + t.area.toFixed(2) + '㎡ (' + t.hh + '세대)';
@@ -817,52 +667,87 @@ function buildTypeSelect(){
 
 function buildFields(){
   var boxes = {funds:$('fundsFields'), tax:$('taxFields'), mid:$('midFields'), loan:$('loanFields')};
-  FIELDS.forEach(function(f){
+
+  INPUT_SEQ.forEach(function(pair){
+    var kind = pair[0], id = pair[1];
+    var spec = kind === 'num' ? FIELD_MAP[id] : SEL_MAP[id];
+    if (!spec) return;
     var wrap = document.createElement('div');
     wrap.className = 'field';
-    var unit = f.unit || '만원';
-    wrap.innerHTML =
-      '<div class="fl"><label for="' + f.id + 'N">' + f.label + '</label>' +
-      '<div class="val"><input id="' + f.id + 'N" type="number" inputmode="decimal" min="' + f.min + '" max="' + f.max + '" step="' + f.step + '">' +
-      '<span>' + unit + '</span></div></div>' +
-      '<input type="range" id="' + f.id + 'S" min="' + f.min + '" max="' + f.max + '" step="' + f.step + '" aria-label="' + f.label + '">' +
-      '<p class="hint">' + f.hint + '</p>';
-    boxes[f.sec].appendChild(wrap);
+    var box = boxes[spec.sec];
+    if (!box) return;
+    var sc = E.SCHEMA[id];
 
-    var nEl = wrap.querySelector('#' + f.id + 'N');
-    var sEl = wrap.querySelector('#' + f.id + 'S');
+    if (kind === 'num'){
+      var unit = spec.unit || '만원';
+      wrap.innerHTML =
+        '<div class="fl"><label for="' + id + 'N">' + spec.label + '</label>' +
+        '<div class="val"><input id="' + id + 'N" type="number" inputmode="decimal" min="' + sc.min + '" max="' + sc.max + '" step="' + sc.step + '">' +
+        '<span>' + unit + '</span></div></div>' +
+        '<input type="range" id="' + id + 'S" min="' + sc.min + '" max="' + sc.max + '" step="' + sc.step + '" aria-label="' + spec.label + '">' +
+        '<p class="hint">' + spec.hint + '</p>';
+      box.appendChild(wrap);
 
-    function push(val, fromRange){
-      var v = clamp(num(val), f.min, f.max);
-      if (f.step >= 1) v = Math.round(v); else v = Math.round(v*10)/10;
-      S[f.id] = v;
-      if (nEl.value !== String(v) && fromRange) nEl.value = v;
-      if (sEl.value !== String(v)) sEl.value = v;
-      setRangeFill(sEl);
-      save();
-      render();
+      var nEl = wrap.querySelector('#' + id + 'N');
+      var sEl = wrap.querySelector('#' + id + 'S');
+
+      (function(fid, inputEl, rangeEl){
+        function push(val, fromRange){
+          var v = E.clamp(E.num(val), sc.min, sc.max);
+          v = sc.step >= 1 ? Math.round(v) : Math.round(v*10)/10;
+          S[fid] = v;
+          if (inputEl.value !== String(v) && fromRange) inputEl.value = v;
+          if (rangeEl.value !== String(v)) rangeEl.value = v;
+          setRangeFill(rangeEl);
+          save(); render({light:true});
+        }
+        inputEl.addEventListener('input', function(){ push(inputEl.value); });
+        inputEl.addEventListener('blur', function(){ inputEl.value = S[fid]; });
+        rangeEl.addEventListener('input', function(){ push(rangeEl.value, true); });
+      })(id, nEl, sEl);
+
+    } else {
+      var opts = '';
+      if (id === 'salaryDay'){
+        for (var d = 1; d <= 28; d++) opts += '<option value="' + d + '">' + d + '일</option>';
+      } else if (id === 'depositYM'){
+        E.MONTHS.forEach(function(ym){
+          var p = ym.split('-');
+          opts += '<option value="' + ym + '">' + p[0] + '.' + p[1] + '</option>';
+        });
+      }
+      wrap.innerHTML =
+        '<div class="fl"><label for="' + id + '">' + spec.label + '</label></div>' +
+        '<select id="' + id + '" style="margin-top:6px">' + opts + '</select>' +
+        '<p class="hint">' + spec.hint + '</p>';
+      box.appendChild(wrap);
+      wrap.querySelector('#' + id).addEventListener('change', function(){
+        S[id] = this.value; save(); render({light:true});
+      });
     }
-    nEl.addEventListener('input', function(){ push(nEl.value); });
-    nEl.addEventListener('blur', function(){ nEl.value = S[f.id]; });
-    sEl.addEventListener('input', function(){ push(sEl.value, true); });
   });
 }
 
 function setRangeFill(el){
-  var min = num(el.min), max = num(el.max), v = num(el.value);
+  var min = E.num(el.min), max = E.num(el.max), v = E.num(el.value);
   var p = max > min ? (v-min)/(max-min)*100 : 0;
   el.style.setProperty('--p', p.toFixed(1) + '%');
 }
 
 function syncInputs(){
-  FIELDS.forEach(function(f){
+  E.FIELDS.forEach(function(f){
     var nEl = document.getElementById(f.id + 'N'), sEl = document.getElementById(f.id + 'S');
     if (nEl) nEl.value = S[f.id];
     if (sEl){ sEl.value = S[f.id]; setRangeFill(sEl); }
   });
+  E.SELECTS.forEach(function(f){
+    var el = document.getElementById(f.id);
+    if (el) el.value = S[f.id];
+  });
   $('typeSel').value = S.type;
   $('taxSel').value = S.taxSel;
   $('firstHome').checked = !!S.firstHome;
+  $('bonus2030').checked = !!S.bonus2030;
 }
 
 function syncSegs(){
@@ -870,29 +755,29 @@ function syncSegs(){
     var name = seg.getAttribute('data-seg');
     var cur = String(S[name]);
     seg.querySelectorAll('button').forEach(function(b){
-      b.classList.toggle('on', b.getAttribute('data-val') === cur);
-      b.setAttribute('aria-pressed', b.getAttribute('data-val') === cur ? 'true' : 'false');
+      var on = b.getAttribute('data-val') === cur;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   });
 }
 
-function render(){
-  var c = compute();
-  var recs = timeline(c);
-  var minBal = Infinity, minRec = recs[0];
-  recs.forEach(function(r){ if (r.bal < minBal){ minBal = r.bal; minRec = r; } });
-  var atContract = recs.filter(function(r){ return r.key === '2027-03'; })[0];
-  var finalRec = recs[recs.length-1];
-  var extra = extraMonthlyNeeded(c);
-  var aBal = atContract ? atContract.bal : 0;
-  var bBal = finalRec.bal;
+/* ── 렌더 ──────────────────────────────────────────────── */
+var lastRecs = null, lastOut = null;
+
+function render(opt){
+  var out = E.run(S);
+  var c = out.c, res = out.res, v = out.verdict, ex = out.extra, stg = out.stages;
+  lastOut = out; lastRecs = res;
+  var light = !!(opt && opt.light);
 
   /* 타입/가격 */
-  $('typeMeta').textContent = c.t.hh + '세대 · 전용 ' + c.t.area.toFixed(2) + '㎡ · ' + TIER_LABEL[S.tier] + ' 기준';
+  $('typeMeta').textContent = c.t.hh + '세대 · 전용 ' + c.t.area.toFixed(2) + '㎡ · ' + E.TIER_LABEL[S.tier] + ' 기준';
   $('priceBig').innerHTML = fmt(c.price) + '<small>원</small>';
   $('rowPrice').textContent = won(c.price);
-  $('rowExp').textContent = '+' + (c.exp % 1 === 0 ? c.exp : c.exp.toFixed(1)) + '만원';
+  $('rowExp').textContent = '+' + (Math.abs(c.exp - Math.round(c.exp)) < 0.05 ? Math.round(c.exp) : c.exp.toFixed(1)) + '만원';
   $('rowTotal').textContent = won(c.total);
+  $('priceCap').textContent = '공고 층별 ' + c.t.floors + ' · 평균분양가 ' + won(c.t.avg) + ' (LH 표기값, 산정 방식 미명시)';
 
   var badge = $('loanBadge');
   if (c.price <= 60000){
@@ -909,9 +794,25 @@ function render(){
   /* 결과 문맥 */
   $('ctxType').textContent = S.type + ' · ' + c.t.area.toFixed(2) + '㎡';
   $('ctxPrice').textContent = won(c.total) + ' (확장비 포함)';
-  $('ctxTier').textContent = TIER_LABEL[S.tier];
+  $('ctxTier').textContent = E.TIER_LABEL[S.tier];
 
-  /* 요약 카드 A·B·C */
+  /* 전체 판정 배너 */
+  var vban = $('vban');
+  var vClass = v.status === 'short' ? 'bad' : (v.status === 'cond' ? 'warn' : 'good');
+  vban.className = 'vban ' + vClass;
+  $('vLabel').textContent = v.label;
+
+  var firstTxt = res.firstShortage
+    ? '최초 부족 ' + dateLabel(res.firstShortage.ym, res.firstShortage.day) + ' (' + res.firstShortage.label + ') ' + won(-res.firstShortage.after)
+    : '납부 시점 잔고가 한 번도 마이너스가 되지 않습니다';
+  $('vText').innerHTML = firstTxt + ' · 기간 중 최저 잔고 <b>' + won(res.minBal) + '</b>'
+    + (res.minEvent ? ' (' + dateLabel(res.minEvent.ym, res.minEvent.day) + ')' : '')
+    + (v.status === 'short' && ex.feasible && ex.needed > 0 ? ' → 월 <b>' + plain(ex.needed) + '만 원</b> 더 모으면 해소' : '')
+    + (v.status === 'cond' ? '<br>' + v.reasons.slice(0, 2).map(esc).join(' · ') : '');
+
+  /* 카드 A: 계약금 */
+  var contractEv = res.events.filter(function(e){ return e.kind === 'contract'; })[0];
+  var aBal = contractEv ? contractEv.after : 0;
   var cardA = $('cardA');
   if (aBal >= 0){
     cardA.className = 'sumCard good';
@@ -920,147 +821,231 @@ function render(){
   } else {
     cardA.className = 'sumCard bad';
     $('aVerdict').innerHTML = '부족 ' + fmt(-aBal) + '<span class="pill bad">미달</span>';
-    var monthsToContract = monthsToEnd('2027-03') + 1;
-    $('aSub').textContent = '필요 ' + won(c.contract) + ' · 2027.03까지 ' + won(-aBal) + ' 더 필요 (월 ' + plain(-aBal/monthsToContract) + '만원씩)';
+    var mToContract = E.monthIndex('2027-03') - E.monthIndex(E.MONTHS[0]) + 1;
+    $('aSub').textContent = '필요 ' + won(c.contract) + ' · 2027.03까지 ' + won(-aBal) + ' 더 필요 (월 ' + plain(-aBal/mToContract) + '만원씩)';
   }
 
+  /* 카드 B: 입주 */
+  var moveEv = res.events.filter(function(e){ return e.kind === 'movein'; })[0];
+  var bBal = moveEv ? moveEv.after : res.finalBal;
   var cardB = $('cardB');
   if (bBal >= 0){
     cardB.className = 'sumCard good';
-    $('bVerdict').innerHTML = '여유 ' + fmt(bBal) + '<span class="pill good">가능</span>';
+    $('bVerdict').innerHTML = '여유 ' + fmt(bBal) + '<span class="pill good">통과</span>';
     $('bSub').textContent = '입주 때 필요 ' + won(c.moveInAll) + ' · 남는 돈 ' + won(bBal);
   } else {
     cardB.className = 'sumCard bad';
-    $('bVerdict').innerHTML = '부족 ' + fmt(-bBal) + '<span class="pill bad">부족</span>';
-    $('bSub').textContent = '입주 때 필요 ' + won(c.moveInAll) + ' · 최저 잔고 ' + won(minBal) + ' (' + minRec.y + '.' + (minRec.m < 10 ? '0'+minRec.m : minRec.m) + ')';
+    $('bVerdict').innerHTML = '부족 ' + fmt(-bBal) + '<span class="pill bad">미달</span>';
+    $('bSub').textContent = '입주 때 필요 ' + won(c.moveInAll) + ' · 그때 잔고 ' + won(bBal);
+  }
+  if (v.status === 'short' && bBal >= 0){
+    /* 마지막은 통과해도 중간에 부족하면 카드도 전체 판정에 맞춘다 */
+    cardB.className = 'sumCard warn';
+    $('bVerdict').innerHTML = '여유 ' + fmt(bBal) + '<span class="pill warn">기간 중 부족</span>';
+    $('bSub').textContent = '입주 때는 통과하지만 ' + dateLabel(res.firstShortage.ym, res.firstShortage.day) + '에 ' + won(-res.firstShortage.after) + ' 부족합니다';
   }
 
+  /* 카드 C: 전체 판정 */
   var cardC = $('cardC');
-  if (extra > 0.5){
-    cardC.className = 'sumCard bad';
-    $('cVerdict').textContent = '월 +' + plain(extra) + '만';
-    $('cSub').textContent = '매달 이만큼 더 모으면 잔고가 한 번도 마이너스가 되지 않습니다. (월 저축 ' + plain(num(S.monthly)) + '만 → ' + plain(num(S.monthly) + extra) + '만)';
+  cardC.className = 'sumCard ' + (v.status === 'short' ? 'bad' : (v.status === 'cond' ? 'warn' : 'good'));
+  $('cVerdict').innerHTML = v.label;
+  if (v.status === 'short'){
+    $('cSub').textContent = '최초 부족 ' + dateLabel(res.firstShortage.ym, res.firstShortage.day) + ' · 최저 잔고 ' + won(res.minBal)
+      + (ex.feasible && ex.needed > 0 ? ' · 월 +' + plain(ex.needed) + '만 원 필요' : '');
+  } else if (v.status === 'cond'){
+    $('cSub').textContent = '대출·추가 조달 가정 ' + v.reasons.length + '건 · 최저 잔고 ' + won(res.minBal)
+      + (ex.needed > 0 ? ' · 월 +' + plain(ex.needed) + '만 원 필요' : '');
   } else {
-    cardC.className = 'sumCard good';
-    $('cVerdict').textContent = '추가 없음';
-    $('cSub').textContent = '지금 계획으로 통과합니다. 최저 잔고 ' + won(minBal) + '. 남는 여유는 예비비·금리 변동 대비로 두세요.';
+    $('cSub').textContent = '최저 잔고 ' + won(res.minBal) + ' · 대출 없이 자체 자금으로 충당';
   }
 
-  /* 모바일 고정 요약 바 */
+  /* 모바일 고정 바 — 전체 판정과 같은 값 */
   $('mbType').textContent = S.type;
-  $('mbTier').textContent = TIER_LABEL[S.tier] + ' · ' + fmt(c.price) + '원';
-  var mbA = $('mbA'), mbB = $('mbB');
-  mbA.className = aBal >= 0 ? 'ok' : 'bad';
-  mbB.className = bBal >= 0 ? 'ok' : 'bad';
-  mbA.textContent = (aBal >= 0 ? '여유 ' : '부족 ') + fmtShort(aBal);
-  mbB.textContent = (bBal >= 0 ? '여유 ' : '부족 ') + fmtShort(bBal);
+  $('mbTier').textContent = E.TIER_LABEL[S.tier] + ' · ' + fmt(c.price) + '원';
+  var mbV = $('mbVerdict'), mbM = $('mbMin');
+  mbV.className = v.status === 'short' ? 'bad' : (v.status === 'cond' ? 'warn' : 'ok');
+  mbM.className = res.minBal < 0 ? 'bad' : 'ok';
+  mbV.textContent = v.status === 'short' ? '부족' : (v.status === 'cond' ? '조건부' : '충족');
+  mbM.textContent = (res.minBal < 0 ? '-' : '') + fmtShort(res.minBal);
 
   /* 상세 지표 */
   var kv = $('kv');
   kv.innerHTML = '';
-  function row(k, v, cls){
+  function row(k, val, cls){
     var d = document.createElement('div');
-    d.innerHTML = '<span>' + k + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</b>';
+    d.innerHTML = '<span>' + k + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + val + '</b>';
     kv.appendChild(d);
   }
+  var totalIn = E.num(S.cash) + E.num(S.deposit) + E.num(S.extra) + res.monthsCount * E.num(S.monthly) + res.bonusCount * E.num(S.bonus);
   row('총 필요 현금 (계약+중도금+입주)', won(c.cashNeed));
-  row('43개월 저축 + 보유 + 추가 조달', won(num(S.cash) + num(S.extra) + num(S.monthly)*43 + num(S.bonus)*5));
-  row('최저 잔고', won(minBal) + ' (' + minRec.y + '.' + (minRec.m<10?'0'+minRec.m:minRec.m) + ')', minBal < 0 ? 'neg' : '');
-  row('취득세 (' + (Math.round(c.taxRate*10)/10) + '%' + (c.taxCut > 0 ? ' · 감면 -' + plain(c.taxCut) + '만' : '') + ')', won(c.tax));
+  row(res.monthsCount + '개월 저축 + 보너스 ' + res.bonusCount + '회 + 보유·추가 조달', won(totalIn));
+  row('최초 부족', res.firstShortage ? dateLabel(res.firstShortage.ym, res.firstShortage.day) + ' · ' + won(-res.firstShortage.after) : '없음', res.firstShortage ? 'neg' : '');
+  row('기간 중 최저 잔고', won(res.minBal) + (res.minEvent ? ' (' + dateLabel(res.minEvent.ym, res.minEvent.day) + ')' : ''), res.minBal < 0 ? 'neg' : '');
+  row('취득세 (본세 ' + (Math.round(c.taxRate*100)/100) + '%' + (c.tax.cut > 0 ? ' · 감면 -' + plain(c.tax.cut) + '만' : '') + ')', won(c.tax.acq));
+  row('지방교육세', won(c.tax.edu));
+  if (c.tax.rural > 0) row('농어촌특별세', won(c.tax.rural));
   row('중도금 이자 (이자후불, 입주 시)', won(c.midInterest));
-  row('총 대출', won(c.debt));
+  row('총 대출 (중도금+잔금+기금)', won(c.debt));
   row('월 상환액' + (S.rep === 'pp' ? ' (첫 달)' : ''), won(c.pay.first) + (S.rep === 'pp' ? ' → ' + won(c.pay.last) : ''));
+
+  /* 단계별 판정 */
+  var st = $('stageTbl');
+  st.innerHTML = stg.map(function(g){
+    return '<div class="srow"><span>' + g.label + '</span><span>필요 ' + plain(g.required) + '만 · 잔고 ' + plain(g.minBal) + '만</span>'
+      + '<b class="' + (g.status === 'short' ? 'bad' : 'ok') + '">' + (g.status === 'short' ? '부족 ' + plain(g.short) + '만' : '통과') + '</b></div>';
+  }).join('');
 
   /* 추가 저축 안내 */
   var nm = $('needMore');
-  if (extra > 0.5){
-    nm.innerHTML = '<div class="info"><b>부족분을 메우려면</b> — 지금 계획보다 매달 <b>' + plain(extra) + '만 원</b>을 더 모으면 2026.12~2030.06 사이 잔고가 한 번도 마이너스로 내려가지 않습니다. (월 저축 ' + plain(num(S.monthly)) + '만 → ' + plain(num(S.monthly) + extra) + '만)</div>';
+  if (v.status === 'short'){
+    if (ex.feasible){
+      nm.innerHTML = '<div class="info"><b>부족분을 메우려면</b> — 지금 계획보다 매달 <b>' + plain(ex.needed) + '만 원</b>을 더 모으면(월 ' + plain(E.num(S.monthly)) + '만 → ' + plain(ex.target) + '만) 납부 시점 잔고가 한 번도 마이너스로 내려가지 않습니다. 올림한 금액으로 다시 계산해 확인했습니다.</div>';
+    } else {
+      nm.innerHTML = '<div class="info"><b>저축만으로는 해결되지 않습니다</b> — 월 저축을 ' + plain(E.MAX_MONTHLY) + '만 원까지 올려도 부족합니다. 계약금·입주 시점에 목돈(추가 조달·대출·타입 조정)이 필요합니다.</div>';
+    }
+  } else if (v.status === 'cond'){
+    nm.innerHTML = '<div class="info blue"><b>조건부 충족</b> — 아래 대출·추가 조달이 계획대로 실행된다는 가정에서 잔고가 0 이상입니다. 최저 잔고는 ' + won(res.minBal) + '입니다.</div>';
   } else {
-    nm.innerHTML = '<div class="info blue"><b>지금 계획으로 통과</b> — 최저 잔고가 ' + won(minBal) + '로 0 이상입니다. 남는 여유는 예비비·금리 변동 대비로 두세요.</div>';
+    nm.innerHTML = '<div class="info blue"><b>지금 계획으로 충족</b> — 최저 잔고가 ' + won(res.minBal) + '로 0 이상입니다. 남는 여유는 예비비·금리 변동 대비로 두세요.</div>';
   }
+
+  /* 대출 경고 (P0-03) */
+  var wn = [];
+  if (c.fundLoan > 0){
+    wn.push('<b>주택도시기금 융자 ' + won(c.fundLoan) + '</b> — 공고상 잔금에 포함된 금액입니다. 은행 잔금대출·중도금 대출과 <b>병용·승계가 가능한지 확인되지 않았으므로 확정 조달액이 아닙니다</b>(LH·은행 확인 필요).');
+  }
+  if (c.fundCapped){
+    wn.push('기금 융자 요청액 ' + won(c.fundRequested) + ' 중 잔금을 넘는 ' + won(c.fundRequested - c.fundLoan) + '은 사용되지 않았습니다.');
+  }
+  if (c.midCapped){
+    wn.push('중도금 대출이 한도에 걸려 요청 ' + won(c.midRequested) + ' 중 ' + won(c.midLoan) + '만 실행됩니다.');
+  }
+  if (c.midLoan > 0){
+    wn.push('<b>중도금 집단대출은 아직 협약 추진 단계</b>입니다. 공고 1쪽은 금융기관과 협약을 추진할 계획이라고만 안내하며, 실제 조건·금리·한도는 협약 후 통보됩니다. 정책·금융기관 규제로 알선이 제한될 수 있으니 확정 조달액으로 보지 마세요.');
+  }
+  if (c.moveInShort > 0){
+    wn.push('<b>입주 때 대출 부족분 ' + won(c.moveInShort) + '</b>은 현금으로 준비해야 합니다' + (c.refinanceShort > 0 ? ' (LTV 한도를 넘는 중도금 대환분 ' + won(c.refinanceShort) + ' 포함)' : '') + '.');
+  }
+  if (c.debtRatio > 0){
+    wn.push('총 대출이 분양가의 <b>' + c.debtRatio.toFixed(1) + '%</b>입니다. LTV ' + c.ltvPct + '% 심사에 기금 융자가 포함되는지, DSR을 통과하는지는 은행 심사에서 확인하세요.');
+  }
+  $('warns').innerHTML = wn.length ? wn.map(function(t){ return '<div class="info">' + t + '</div>'; }).join('') : '';
+
+  /* 세금 박스 */
+  $('taxRows').innerHTML =
+    '<div><span>과세표준 (분양가+확장비)</span><b>' + won(c.taxBase) + '</b></div>' +
+    '<div><span>취득세 본세 (' + (Math.round(c.taxRate*100)/100) + '%)</span><b>' + won(c.tax.acqBefore) + '</b></div>' +
+    '<div><span>지방교육세 (본세의 10%)</span><b>' + won(c.tax.edu) + '</b></div>' +
+    (c.tax.rural > 0 ? '<div><span>농어촌특별세</span><b>' + won(c.tax.rural) + '</b></div>' : '') +
+    (c.tax.cut > 0 ? '<div><span>생애최초 감면</span><b>-' + won(c.tax.cut) + '</b></div>' : '') +
+    '<div><span><b>취득세 합계</b></span><b>' + won(c.tax.total) + '</b></div>';
+
+  /* 힌트 */
+  var autoPct = E.baseRatePct(c.taxBase);
+  $('taxHint').textContent = '과세표준 ' + won(c.taxBase) + ' → 자동 세율 ' + (Math.round(autoPct*100)/100) + '%'
+    + (S.taxSel === 'auto' ? '' : ' · 직접 선택 ' + S.taxSel + '% 적용 중')
+    + ' · 2026 현행 기준(2030 입주 시 변동 가능)';
+  $('midHint').textContent = E.num(S.midLoanPct) > 0
+    ? '회차당 현금 ' + won(c.midCash) + ' (분양가 몫 + 확장비 몫) · 중도금 대출 ' + won(c.midLoan) + '은 입주 때 잔금대출로 대환하는 것으로 계산'
+    : '회차당 현금 ' + won(c.midCash) + ' (분양가+확장비 60%를 직접 납부) · 중도금 이자 없음';
 
   /* 대출 구성 */
   var lk = $('loanKv');
   lk.innerHTML = '';
-  function lrow(k, v){
+  function lrow(k, val){
     var d = document.createElement('div');
-    d.innerHTML = '<span>' + k + '</span><b>' + v + '</b>';
+    d.innerHTML = '<span>' + k + '</span><b>' + val + '</b>';
     lk.appendChild(d);
   }
-  lrow('대출 가능액 (LTV ' + c.ltv + '% · ' + (S.limit === 'none' ? '한도 없음' : '한도 ' + fmt(num(S.limit)) + '원') + ')', won(c.allowed === Infinity ? c.price : c.allowed));
-  lrow('중도금 대출', won(c.midLoan));
-  lrow('잔금 대출', won(c.balLoan));
-  if (c.fundLoan > 0) lrow('주택도시기금 융자', won(c.fundLoan));
-  lrow('총 대출', won(c.debt));
+  lrow('LTV 한도 (분양가 × ' + c.ltvPct + '%)', won(c.ltvCap));
+  lrow('중도금 집단대출 (' + E.num(S.midLoanPct) + '%)', won(c.midLoan));
+  lrow('주택도시기금 융자', won(c.fundLoan) + (c.fundCapped ? ' (요청 ' + plain(c.fundRequested) + '만)' : ''));
+  lrow('입주 잔금대출', won(c.balLoan) + (S.limit === 'none' ? '' : ' (한도 ' + fmt(E.num(S.limit)) + '원)'));
+  lrow('공고상 잔금 (30% − 기금 차감)', won(c.price * 0.3 - c.fundLoan));
+  lrow('입주 때 현금 (잔금+확장비30%)', won(c.moveInPay));
+  lrow('총 대출', won(c.debt) + ' · 분양가의 ' + c.debtRatio.toFixed(1) + '%');
   lrow('총 이자 (' + S.term + '년 · ' + (S.rep === 'eq' ? '원리금균등' : '원금균등') + ')', won(c.pay.totalInterest));
-  lrow('입주 때 현금', won(c.moveInAll));
 
-  /* 힌트 */
-  $('taxHint').textContent = '과세표준 ' + won(c.taxBase) + ' → 적용 세율 ' + (Math.round(c.taxRate*10)/10) + '% (자동 기준 ' + c.autoRate + '%)';
-  $('midHint').textContent = S.midPayMode === 'loan'
-    ? '회차당 현금 ' + won(c.midCash) + ' (확장비 몫) · 중도금 대출 ' + won(c.midLoan) + '은 입주 때 잔금대출로 대환하는 것으로 계산'
-    : '회차당 현금 ' + won(c.midCash) + ' (분양가+확장비 60%를 직접 납부) · 중도금 이자 없음';
-
-  renderChart(recs);
-  renderTable(recs);
+  $('tblTitle').textContent = E.MONTHS[0].replace('-', '.') + ' ~ ' + E.MONTHS[E.MONTHS.length-1].replace('-', '.') + ' 현금흐름 (' + res.monthsCount + '개월)';
+  renderChart(res);
+  if (!light) renderTable(res);
   renderCompare();
   save();
 }
 
-/* 타입별 비교 표 */
-function computeFor(type, tier){
-  var oldT = S.type, oldTier = S.tier;
-  S.type = type; S.tier = tier;
-  var c = compute();
-  S.type = oldT; S.tier = oldTier;
-  return c;
+/* 타입별 비교 */
+function compareRow(k){
+  var probe = {};
+  for (var key in S) probe[key] = S[key];
+  probe.type = k;
+  return E.run(probe);
 }
 function renderCompare(){
   var tier = S.tier;
-  var html = '<div class="trow head"><span>타입</span><span>분양가</span><span>계약금</span><span>입주 잔고</span></div>';
-  ORDER.forEach(function(k){
-    var c = computeFor(k, tier);
-    var rs = timeline(c);
-    var last = rs[rs.length-1].bal;
+  var html = '<div class="trow head"><span>타입</span><span>분양가</span><span>최저 잔고</span><span>판정</span></div>';
+  E.ORDER.forEach(function(k){
+    var o = compareRow(k);
+    var c = o.c, res = o.res, v = o.verdict;
     var cur = (k === S.type);
-    html += '<div class="trow cmp' + (cur ? ' cur' : '') + (last < 0 ? ' neg' : '') + '" data-type="' + k + '" role="button" tabindex="0" aria-label="' + k + ' 타입으로 전환">'
+    var cls = v.status === 'short' ? 'bad' : (v.status === 'cond' ? 'warn' : 'ok');
+    var label = v.status === 'short' ? '부족' : (v.status === 'cond' ? '조건부' : '충족');
+    html += '<div class="trow cmp' + (cur ? ' cur' : '') + (res.minBal < 0 ? ' neg' : '') + '" data-type="' + k + '" role="button" tabindex="0" aria-label="' + k + ' 타입으로 전환">'
       + '<span>' + k + (cur ? ' ●' : '') + '</span>'
       + '<span>' + plain(c.price) + '</span>'
-      + '<span>' + plain(c.contract) + '</span>'
-      + '<span>' + (last >= 0 ? '+' : '') + plain(last) + '</span>'
-      + '<div class="tnote">입주 때 필요 ' + plain(c.moveInAll) + '만 · 월 상환 ' + plain(c.pay.first) + '만 · ' + (c.price <= 60000 ? '6억 이하' : '6억 초과') + '</div>'
-      + '</div>';
+      + '<span>' + signed(res.minBal) + '</span>'
+      + '<span><b style="color:' + (cls === 'bad' ? 'var(--bad)' : cls === 'warn' ? 'var(--amber)' : 'var(--ok)') + '">' + label + '</b></span>'
+      + '<div class="tnote">'
+      + (res.firstShortage ? '최초 부족 <b>' + dateLabel(res.firstShortage.ym, res.firstShortage.day) + '</b> · ' + plain(-res.firstShortage.after) + '만 · ' : '기간 중 부족 없음 · ')
+      + '입주 때 필요 ' + plain(c.moveInAll) + '만 · 월 상환 ' + plain(c.pay.first) + '만 · ' + (c.price <= 60000 ? '6억 이하' : '6억 초과')
+      + '</div></div>';
   });
   $('cmp').innerHTML = html;
-  $('cmpTier').textContent = TIER_LABEL[tier];
+  $('cmpTier').textContent = E.TIER_LABEL[tier];
 }
 
-function renderChart(recs){
-  lastRecs = recs;
+function renderChart(res){
   var box = $('chartBox');
-  var avail = box && box.clientWidth ? Math.round(box.clientWidth) - 16 : 0;
+  if (!box) return;
+  var avail = box.clientWidth ? Math.round(box.clientWidth) - 16 : 0;
   var W = avail >= 280 ? avail : 660;
-  var H = 210, padL = 10, padR = 10, padT = 18, padB = 24;
-  var vals = recs.map(function(r){ return r.bal; });
-  var max = Math.max.apply(null, vals.concat([0]));
-  var min = Math.min.apply(null, vals.concat([0]));
+  var H = 210, padL = 34, padR = 12, padT = 18, padB = 24;
+  var vals = res.events.map(function(e){ return e.after; });
+  vals.push(E.num(S.cash), 0);
+  var max = Math.max.apply(null, vals), min = Math.min.apply(null, vals);
   if (max - min < 1) max = min + 1;
   var span = max - min;
-  var x = function(i){ return padL + (i/(recs.length-1))*(W-padL-padR); };
+  var n = res.events.length;
+  var x = function(i){ return padL + (n > 1 ? (i/(n-1)) : 0)*(W-padL-padR); };
   var y = function(v){ return padT + (1-(v-min)/span)*(H-padT-padB); };
   var zy = y(0);
 
   var line = '', area = '';
-  recs.forEach(function(r, i){
-    var px = x(i), py = y(r.bal);
+  res.events.forEach(function(e, i){
+    var px = x(i), py = y(e.after);
     line += (i === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';
   });
-  area = line + 'L' + x(recs.length-1).toFixed(1) + ' ' + y(min).toFixed(1) + ' L' + x(0).toFixed(1) + ' ' + y(min).toFixed(1) + ' Z';
+  area = line + 'L' + x(n-1).toFixed(1) + ' ' + y(min).toFixed(1) + ' L' + x(0).toFixed(1) + ' ' + y(min).toFixed(1) + ' Z';
 
-  var dots = '';
-  recs.forEach(function(r, i){
-    if (!r.ev) return;
-    dots += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(r.bal).toFixed(1) + '" r="4.2" fill="' + (r.bal < 0 ? '#be123c' : '#1f6feb') + '" stroke="#fff" stroke-width="1.8"/>';
+  var dots = '', i, e;
+  for (i = 0; i < n; i++){
+    e = res.events[i];
+    if (e.kind === 'save' || e.kind === 'bonus') continue;
+    dots += '<circle cx ="' + x(i).toFixed(1) + '" cy="' + y(e.after).toFixed(1) + '" r="4.2" fill="' + (e.after < 0 ? '#be123c' : '#1f6feb') + '" stroke="#fff" stroke-width="1.8"/>';
+  }
+  var fs = null;
+  for (i = 0; i < n; i++){ if (res.events[i] === res.firstShortage){ fs = i; break; } }
+  var fsLine = '';
+  if (fs >= 0){
+    fsLine = '<line x1="' + x(fs).toFixed(1) + '" y1="' + padT + '" x2="' + x(fs).toFixed(1) + '" y2="' + (H-padB) + '" stroke="#be123c" stroke-width="1.4" stroke-dasharray="4 3"/>'
+      + '<text x="' + Math.min(x(fs)+4, W-70).toFixed(1) + '" y="' + (padT+10) + '" font-size="10.5" fill="#be123c" font-weight="700">최초 부족</text>';
+  }
+
+  /* 금액 축 (최대/0/최소) */
+  var ticks = '';
+  [max, 0, min].forEach(function(v, idx){
+    var ty = y(v);
+    ticks += '<text x="' + (padL-6) + '" y="' + (ty+3.5).toFixed(1) + '" font-size="10" fill="#64748b" font-weight="600" text-anchor="end">'
+      + (Math.abs(v) >= 10000 ? (v/10000).toFixed(1) + '억' : Math.round(v).toLocaleString('ko-KR')) + '</text>';
   });
 
   var svg = ''
@@ -1069,44 +1054,47 @@ function renderChart(recs){
     + '<stop offset="0%" stop-color="#1f6feb" stop-opacity=".24"/><stop offset="100%" stop-color="#1f6feb" stop-opacity="0"/>'
     + '</linearGradient></defs>'
     + '<path d="' + area + '" fill="url(#g1)"/>'
+    + ticks
     + '<line x1="' + padL + '" y1="' + zy.toFixed(1) + '" x2="' + (W-padR) + '" y2="' + zy.toFixed(1) + '" stroke="#a9b6c7" stroke-dasharray="5 4"/>'
+    + fsLine
     + '<path d="' + line + '" fill="none" stroke="#1f6feb" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
     + dots
-    + '<text x="' + padL + '" y="' + (H-7) + '" font-size="12" fill="#475569" font-weight="600">2026.12</text>'
-    + '<text x="' + (W-padR) + '" y="' + (H-7) + '" font-size="12" fill="#475569" font-weight="600" text-anchor="end">2030.06</text>'
-    + '<text x="' + padL + '" y="' + (zy-7).toFixed(1) + '" font-size="11.5" fill="#475569" font-weight="600">0원</text>'
+    + '<text x="' + padL + '" y="' + (H-7) + '" font-size="11.5" fill="#475569" font-weight="600">2026.12</text>'
+    + '<text x="' + (W-padR) + '" y="' + (H-7) + '" font-size="11.5" fill="#475569" font-weight="600" text-anchor="end">2030.06</text>'
     + '</svg>'
-    + '<div class="legend"><span><i style="background:#1f6feb"></i>월말 잔고</span><span><i style="background:#a9b6c7"></i>0원 선</span><span><i style="background:#be123c"></i>잔고 마이너스</span></div>';
-  $('chartBox').innerHTML = svg;
+    + '<div class="legend"><span><i style="background:#1f6feb"></i>납부 직후 잔고</span><span><i style="background:#a9b6c7"></i>0원 선</span><span><i style="background:#be123c"></i>부족</span></div>';
+  box.innerHTML = svg;
 }
 
-function renderTable(recs){
+function renderTable(res){
   var tbl = $('tbl');
+  if (!tbl) return;
   var html = '<div class="trow head"><span>시기</span><span>입금</span><span>납부</span><span>잔고</span></div>';
-  var curY = null, yIn = 0, yOut = 0, ySav = 0;
-  var prevBal = 0;
+  var curY = null, yIn = 0, yOut = 0, yEnd = 0, ySav = 0;
+  var lastDay = '';
 
   function flushYear(y){
     if (y === null) return;
-    html += '<div class="trow yr"><span>' + y + ' 합계</span><span class="in">' + (yIn > 0 ? '+' + plain(yIn) : '·') + '</span><span class="out">' + (yOut > 0 ? '-' + plain(yOut) : '·') + '</span><span>' + plain(prevBal) + '</span>'
-      + '<div class="tnote">본인 적립 누계 ' + plain(ySav) + '만원 (보유 현금·추가 조달 제외)</div></div>';
+    html += '<div class="trow yr"><span>' + y + ' 합계</span><span class="in">' + (yIn > 0 ? '+' + plain(yIn) : '·') + '</span><span class="out">' + (yOut > 0 ? '-' + plain(yOut) : '·') + '</span><span>' + plain(yEnd) + '</span></div>';
   }
 
-  recs.forEach(function(r){
-    if (r.y !== curY){
+  res.rows.forEach(function(r){
+    if (r.key.slice(0,4) !== curY){
       if (curY !== null) flushYear(curY);
-      curY = r.y; yIn = 0; yOut = 0;
-      html += '<div class="trow yr"><span>' + r.y + '년</span><span></span><span></span><span></span></div>';
+      curY = r.key.slice(0,4); yIn = 0; yOut = 0;
+      html += '<div class="trow yr"><span>' + curY + '년</span><span></span><span></span><span></span></div>';
     }
-    yIn += r.inflow; yOut += r.out; ySav = r.sav;
-    html += '<div class="trow' + (r.ev ? ' ev' : '') + (r.bal < 0 ? ' neg' : '') + '">'
+    yIn += r.inflow; yOut += r.outflow; yEnd = r.balEnd;
+    var notes = r.events.filter(function(e){ return e.dir < 0; }).map(function(e){
+      return dateLabel(e.ym, e.day) + ' ' + e.label + ' <b>' + plain(e.amt) + '만</b> → 잔고 <b' + (e.after < 0 ? ' class="neg"' : '') + '>' + plain(e.after) + '만</b>';
+    }).join(' · ');
+    html += '<div class="trow' + (r.ev ? ' ev' : '') + (r.shortage ? ' neg' : '') + '">'
       + '<span>' + r.key + '</span>'
       + '<span class="in">' + (r.inflow > 0 ? '+' + plain(r.inflow) : '·') + '</span>'
-      + '<span class="out">' + (r.out > 0 ? '-' + plain(r.out) : '·') + '</span>'
-      + '<span>' + plain(r.bal) + '</span>'
-      + (r.desc ? '<div class="tnote">' + r.desc + '</div>' : '')
+      + '<span class="out">' + (r.outflow > 0 ? '-' + plain(r.outflow) : '·') + '</span>'
+      + '<span>' + plain(r.balEnd) + (r.shortage && r.balMin < r.balEnd ? ' ↓' + plain(r.balMin) : '') + '</span>'
+      + (notes ? '<div class="tnote">' + notes + '</div>' : '')
       + '</div>';
-    prevBal = r.bal;
   });
   flushYear(curY);
   tbl.innerHTML = html;
@@ -1114,9 +1102,7 @@ function renderTable(recs){
 
 /* ── 탭 ──────────────────────────────────────────────── */
 var curTab = 'result';
-var lastRecs = null;
 var MOBILE_TABS = ['input','result','table','compare'];
-var DESK_TABS = ['result','table','compare','basis'];
 
 function isDesktop(){ return window.innerWidth >= 960; }
 
@@ -1143,6 +1129,7 @@ function setTab(tab, opt){
   });
   updateStickyH();
   if (tab === 'result' && lastRecs) renderChart(lastRecs);
+  if (tab === 'table' && lastRecs) renderTable(lastRecs);
   if (opt && opt.scroll) window.scrollTo({top:0, behavior:'auto'});
 }
 
@@ -1165,7 +1152,7 @@ document.addEventListener('click', function(e){
     var seg = b.closest('.seg');
     var name = seg.getAttribute('data-seg');
     S[name] = b.getAttribute('data-val');
-    save(); syncSegs(); render();
+    save(); syncSegs(); render({light:true});
     return;
   }
 
@@ -1207,12 +1194,13 @@ document.addEventListener('keydown', function(e){
 });
 
 $('typeSel').addEventListener('change', function(){ S.type = this.value; save(); render(); });
-$('taxSel').addEventListener('change', function(){ S.taxSel = this.value; save(); render(); });
-$('firstHome').addEventListener('change', function(){ S.firstHome = this.checked; save(); render(); });
+$('taxSel').addEventListener('change', function(){ S.taxSel = this.value; save(); render({light:true}); });
+$('firstHome').addEventListener('change', function(){ S.firstHome = this.checked; save(); render({light:true}); });
+$('bonus2030').addEventListener('change', function(){ S.bonus2030 = this.checked; save(); render({light:true}); });
 
 function resetAll(){
   if (!window.confirm('입력한 자금·대출 조건을 모두 기본값으로 돌릴까요?')) return;
-  S = {}; for (var k in DEF) S[k] = DEF[k];
+  S = E.defaults();
   save(); syncInputs(); syncSegs(); render();
   toast('입력값을 기본값으로 되돌렸습니다');
 }
@@ -1238,6 +1226,8 @@ syncSegs();
 render();
 setTab(isDesktop() ? 'result' : 'input');
 
+/* 테스트·디버그용 (읽기 전용) */
+window.__BJS_APP__ = { state: function(){ return S; }, run: function(){ return E.run(S); } };
 })();
 </script>
 </body>
