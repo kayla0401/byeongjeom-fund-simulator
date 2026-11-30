@@ -203,9 +203,18 @@
     if (!store || typeof store.getItem !== 'function') return s;
     try {
       var raw = store.getItem(LS_KEY);
-      if (!raw) raw = store.getItem(LS_KEY_LEGACY);
-      if (!raw) return s;
-      return normalizeState(JSON.parse(raw));
+      if (raw) return normalizeState(JSON.parse(raw));
+
+      var legacyRaw = store.getItem(LS_KEY_LEGACY);
+      if (!legacyRaw) return s;
+      var legacy = JSON.parse(legacyRaw);
+      var migrated = normalizeState(legacy);
+      /* 구버전에서는 기금 융자의 기본값이 0(선택 사항)이었습니다.
+         공고문에서 전 타입 9,000만 원으로 확인되어, 손대지 않은 0은 공고값으로 승계합니다. */
+      if (!legacy || legacy.fundLoan === undefined || num(legacy.fundLoan) === 0) {
+        migrated.fundLoan = DEF.fundLoan;
+      }
+      return migrated;
     } catch (e) {
       return s;
     }

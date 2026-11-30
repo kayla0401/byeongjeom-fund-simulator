@@ -98,6 +98,13 @@ module.exports = function runEngineTests() {
     eq(legacy.cash, 7000, '구버전 현금 유지');
     eq(legacy.taxSel, '3', '구버전 세율 마이그레이션');
     eq(legacy.midLoanPct, 0, '구버전 자기자금 마이그레이션');
+    eq(legacy.fundLoan, 9000, '구버전의 손대지 않은 기금 융자 0은 공고값 9,000만으로 승계');
+
+    const mem3 = (function () {
+      const m = { [E.LS_KEY_LEGACY]: JSON.stringify({ fundLoan: 5000 }) };
+      return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); } };
+    })();
+    eq(E.loadState(mem3).fundLoan, 5000, '구버전에서 직접 넣은 기금 융자는 유지');
   });
 
   /* ── P0-05 입금일·보증금·상여금 ───────────────────────────── */

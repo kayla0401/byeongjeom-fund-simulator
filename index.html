@@ -1045,7 +1045,7 @@ function renderChart(res){
   [max, 0, min].forEach(function(v, idx){
     var ty = y(v);
     ticks += '<text x="' + (padL-6) + '" y="' + (ty+3.5).toFixed(1) + '" font-size="10" fill="#64748b" font-weight="600" text-anchor="end">'
-      + (Math.abs(v) >= 10000 ? (v/10000).toFixed(1) + '억' : Math.round(v).toLocaleString('ko-KR')) + '</text>';
+      + (Math.abs(v) >= 10000 ? (v/10000).toFixed(1) + '억' : (v === 0 ? '0' : Math.round(v).toLocaleString('ko-KR') + '만')) + '</text>';
   });
 
   var svg = ''
