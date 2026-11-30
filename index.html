@@ -1042,10 +1042,13 @@ function renderChart(res){
 
   /* 금액 축 (최대/0/최소) */
   var ticks = '';
-  [max, 0, min].forEach(function(v, idx){
+  var tickVals = [max, 0, min].filter(function(v, idx, arr){
+    return arr.findIndex(function(w){ return Math.abs(w - v) < 0.5; }) === idx;
+  });
+  tickVals.forEach(function(v){
     var ty = y(v);
     ticks += '<text x="' + (padL-6) + '" y="' + (ty+3.5).toFixed(1) + '" font-size="10" fill="#64748b" font-weight="600" text-anchor="end">'
-      + (Math.abs(v) >= 10000 ? (v/10000).toFixed(1) + '억' : (v === 0 ? '0' : Math.round(v).toLocaleString('ko-KR') + '만')) + '</text>';
+      + (Math.abs(v) >= 10000 ? (v/10000).toFixed(1) + '억' : (Math.abs(v) < 0.5 ? '0' : Math.round(v).toLocaleString('ko-KR') + '만')) + '</text>';
   });
 
   var svg = ''

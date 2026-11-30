@@ -132,6 +132,7 @@
   /* ── 유틸 ───────────────────────────────────────────────────────────────── */
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function wonText(v) { return Math.round(v).toLocaleString('ko-KR') + '만원'; }
   function keyOf(y, m) { return y + '-' + (m < 10 ? '0' + m : '' + m); }
   function ymParts(ym) { var p = String(ym).split('-'); return { y: +p[0], m: +p[1] }; }
   function monthIndex(ym) { var p = ymParts(ym); return p.y * 12 + (p.m - 1); }
@@ -565,10 +566,10 @@
       };
     }
     var reasons = [];
-    if (c.midLoan > 0) reasons.push('중도금 집단대출 ' + c.midLoan.toFixed(0) + '만원 실행 가정');
-    if (c.fundLoan > 0) reasons.push('주택도시기금 융자 ' + c.fundLoan.toFixed(0) + '만원 병용·승계 확인 필요');
-    if (c.balLoan > 0) reasons.push('입주 잔금대출 ' + c.balLoan.toFixed(0) + '만원 승인 가정');
-    if (num(s.extra) > 0) reasons.push('계약 전 추가 조달 ' + num(s.extra).toFixed(0) + '만원 확보 가정');
+    if (c.midLoan > 0) reasons.push('중도금 집단대출 ' + wonText(c.midLoan) + ' 실행 가정');
+    if (c.fundLoan > 0) reasons.push('주택도시기금 융자 ' + wonText(c.fundLoan) + ' 병용·승계 확인 필요');
+    if (c.balLoan > 0) reasons.push('입주 잔금대출 ' + wonText(c.balLoan) + ' 승인 가정');
+    if (num(s.extra) > 0) reasons.push('계약 전 추가 조달 ' + wonText(num(s.extra)) + ' 확보 가정');
     if (reasons.length) return { status: 'cond', label: '조건부 충족', reasons: reasons, minBal: res.minBal };
     return { status: 'ok', label: '자금 충족(가정상)', reasons: ['대출 없이 자체 자금으로 충당'], minBal: res.minBal };
   }
