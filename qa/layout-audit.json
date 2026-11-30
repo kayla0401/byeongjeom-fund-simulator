@@ -1,0 +1,237 @@
+{
+ "390": {
+  "errors": [],
+  "home": {
+   "active": "view-home",
+   "svgOut": [],
+   "overlaps": [
+    {
+     "a": "2029.12",
+     "b": "2030.06",
+     "ax": 17,
+     "ay": 16
+    }
+   ],
+   "overlapCount": 1,
+   "overflowX": 0,
+   "scrollW": 390,
+   "clientW": 390
+  },
+  "setup": {
+   "active": "view-setup",
+   "svgOut": [],
+   "overlaps": [
+    {
+     "a": "입금일과 납부일 순서",
+     "b": "회수 시점 1일",
+     "ax": 94,
+     "ay": 14
+    },
+    {
+     "a": "급여일",
+     "b": "회수 시점 1일",
+     "ax": 30,
+     "ay": 14
+    }
+   ],
+   "overlapCount": 2,
+   "overflowX": 0,
+   "scrollW": 390,
+   "clientW": 390
+  },
+  "compare": {
+   "active": "view-compare",
+   "svgOut": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "overflowX": 0,
+   "scrollW": 390,
+   "clientW": 390
+  },
+  "schedule": {
+   "active": "view-schedule",
+   "svgOut": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "overflowX": 0,
+   "scrollW": 390,
+   "clientW": 390
+  },
+  "detail": {
+   "active": "view-detail",
+   "svgOut": [],
+   "overlaps": [
+    {
+     "a": "LH청약플러스 공고 상세",
+     "b": "단지 분양 홈페이지",
+     "ax": 110,
+     "ay": 14
+    },
+    {
+     "a": "공고문(최종) PDF",
+     "b": "단지 분양 홈페이지",
+     "ax": 85,
+     "ay": 14
+    },
+    {
+     "a": "청약홈 공고",
+     "b": "단지 분양 홈페이지",
+     "ax": 52,
+     "ay": 14
+    }
+   ],
+   "overlapCount": 3,
+   "overflowX": 0,
+   "scrollW": 390,
+   "clientW": 390
+  }
+ },
+ "320": {
+  "errors": [],
+  "home": {
+   "active": "view-home",
+   "svgOut": [],
+   "overlaps": [
+    {
+     "a": "2029.12",
+     "b": "2030.06",
+     "ax": 27,
+     "ay": 16
+    }
+   ],
+   "overlapCount": 1,
+   "overflowX": 0,
+   "scrollW": 320,
+   "clientW": 320
+  },
+  "setup": {
+   "active": "view-setup",
+   "svgOut": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "overflowX": 30,
+   "scrollW": 350,
+   "clientW": 320
+  },
+  "compare": {
+   "active": "view-compare",
+   "svgOut": [],
+   "overlaps": [
+    {
+     "a": "27만 원",
+     "b": "84만 원",
+     "ax": 39,
+     "ay": 14
+    },
+    {
+     "a": "27만 원",
+     "b": "3억 308만원",
+     "ax": 241,
+     "ay": 14
+    },
+    {
+     "a": "84만 원",
+     "b": "3억 308만원",
+     "ax": 39,
+     "ay": 14
+    }
+   ],
+   "overlapCount": 3,
+   "overflowX": 49,
+   "scrollW": 369,
+   "clientW": 320
+  },
+  "schedule": {
+   "active": "view-schedule",
+   "svgOut": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "overflowX": 0,
+   "scrollW": 320,
+   "clientW": 320
+  },
+  "detail": {
+   "active": "view-detail",
+   "svgOut": [],
+   "overlaps": [
+    {
+     "a": "LH청약플러스 공고 상세",
+     "b": "청약홈 공고",
+     "ax": 110,
+     "ay": 14
+    },
+    {
+     "a": "공고문(최종) PDF",
+     "b": "청약홈 공고",
+     "ax": 85,
+     "ay": 14
+    },
+    {
+     "a": "청약홈 공고",
+     "b": "단지 분양 홈페이지",
+     "ax": 85,
+     "ay": 14
+    }
+   ],
+   "overlapCount": 3,
+   "overflowX": 0,
+   "scrollW": 320,
+   "clientW": 320
+  }
+ },
+ "768": {
+  "errors": [],
+  "home": {
+   "active": "view-home",
+   "svgOut": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "overflowX": 0,
+   "scrollW": 768,
+   "clientW": 768
+  },
+  "setup": {
+   "active": "view-setup",
+   "svgOut": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "overflowX": 0,
+   "scrollW": 768,
+   "clientW": 768
+  },
+  "compare": {
+   "active": "view-compare",
+   "svgOut": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "overflowX": 0,
+   "scrollW": 768,
+   "clientW": 768
+  },
+  "schedule": {
+   "active": "view-schedule",
+   "svgOut": [],
+   "overlaps": [],
+   "overlapCount": 0,
+   "overflowX": 0,
+   "scrollW": 768,
+   "clientW": 768
+  },
+  "detail": {
+   "active": "view-detail",
+   "svgOut": [],
+   "overlaps": [
+    {
+     "a": "공고",
+     "b": "2026-11-30 확인 결과 공고상태 ‘공",
+     "ax": 22,
+     "ay": 15
+    }
+   ],
+   "overlapCount": 1,
+   "overflowX": 0,
+   "scrollW": 768,
+   "clientW": 768
+  }
+ }
+}
