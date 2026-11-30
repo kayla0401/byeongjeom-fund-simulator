@@ -247,7 +247,7 @@ select{
 .trow .out{color:var(--bad)}
 .trow.head{
   background:#eef3fa;color:var(--ink3);font-size:12.5px;font-weight:900;
-  position:sticky;top:0;z-index:2;border-radius:13px 13px 0 0;
+  position:sticky;top:var(--stickyH,0px);z-index:5;border-radius:13px 13px 0 0;
 }
 .trow.head span{color:var(--ink3)}
 .trow.ev{background:#fffbf0}
@@ -1017,7 +1017,7 @@ function computeFor(type, tier){
 }
 function renderCompare(){
   var tier = S.tier;
-  var html = '<div class="trow head"><span>타입</span><span>분양가</span><span>계약금</span><span>입주 후 잔고</span></div>';
+  var html = '<div class="trow head"><span>타입</span><span>분양가</span><span>계약금</span><span>입주 잔고</span></div>';
   ORDER.forEach(function(k){
     var c = computeFor(k, tier);
     var rs = timeline(c);
@@ -1036,7 +1036,11 @@ function renderCompare(){
 }
 
 function renderChart(recs){
-  var W = 720, H = 210, padL = 10, padR = 10, padT = 18, padB = 24;
+  lastRecs = recs;
+  var box = $('chartBox');
+  var avail = box && box.clientWidth ? Math.round(box.clientWidth) - 16 : 0;
+  var W = avail >= 280 ? avail : 660;
+  var H = 210, padL = 10, padR = 10, padT = 18, padB = 24;
   var vals = recs.map(function(r){ return r.bal; });
   var max = Math.max.apply(null, vals.concat([0]));
   var min = Math.min.apply(null, vals.concat([0]));
@@ -1110,10 +1114,17 @@ function renderTable(recs){
 
 /* ── 탭 ──────────────────────────────────────────────── */
 var curTab = 'result';
+var lastRecs = null;
 var MOBILE_TABS = ['input','result','table','compare'];
 var DESK_TABS = ['result','table','compare','basis'];
 
 function isDesktop(){ return window.innerWidth >= 960; }
+
+function updateStickyH(){
+  var bar = $('stickyTop');
+  var h = (bar && getComputedStyle(bar).display !== 'none') ? bar.offsetHeight : 0;
+  document.documentElement.style.setProperty('--stickyH', h + 'px');
+}
 
 function setTab(tab, opt){
   if (tab === 'input' && isDesktop()) tab = 'result';
@@ -1130,6 +1141,8 @@ function setTab(tab, opt){
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
+  updateStickyH();
+  if (tab === 'result' && lastRecs) renderChart(lastRecs);
   if (opt && opt.scroll) window.scrollTo({top:0, behavior:'auto'});
 }
 
@@ -1211,7 +1224,9 @@ var resizeTimer = null;
 window.addEventListener('resize', function(){
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(function(){
+    updateStickyH();
     if (isDesktop() && curTab === 'input') setTab('result');
+    else if (lastRecs) renderChart(lastRecs);
   }, 120);
 });
 
