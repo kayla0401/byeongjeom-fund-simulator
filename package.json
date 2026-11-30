@@ -1,8 +1,8 @@
 {
   "name": "byeongjeom-fund-simulator",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "병점복합타운 주복1블록 공공분양 자금 전략 시뮬레이터 (LH 입주자모집공고 2026.11.26 최종 기준)",
+  "description": "병점복합타운 주복1블록 공공분양 자금 전략 시뮬레이터 — 벤토 대시보드 UI (LH 입주자모집공고 2026.11.26 최종 기준)",
   "scripts": {
     "test": "node tests/run.js"
   },
