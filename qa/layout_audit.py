@@ -35,6 +35,7 @@ AUDIT = r"""() => {
   // 2) 글자끼리 겹침 — 자기 글자를 가진 요소 중 서로 포함관계가 아닌 쌍
   const leaves = [...document.querySelectorAll('body *')].filter(el => {
     if (!vis(el) || fixedish(el)) return false;
+    if (getComputedStyle(el).display === 'inline') return false; // 줄바꿔 걸친 인라인은 사각형이 여러 줄을 감싸 오탐이 된다
     if (['SCRIPT','STYLE','svg','path','circle','rect','line','text','g','defs','use'].includes(el.tagName)) return false;
     const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 0);
     return own;

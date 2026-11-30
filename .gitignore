@@ -4,3 +4,4 @@ node_modules/
 qa/*.png
 qa/report.json
 qa/interaction-report.json
+qa/layout-audit.json
