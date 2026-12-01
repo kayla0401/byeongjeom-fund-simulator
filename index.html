@@ -735,6 +735,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
 .cg-pay-head{margin-top:20px}.cg-unit{font-size:11px;color:var(--ink3);font-weight:700}.cg-milestones table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:13px}.cg-milestones th,.cg-milestones td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line);line-height:1.45}.cg-milestones th:first-child{text-align:left;width:44%}.cg-milestones thead th{font-size:11px;color:var(--ink3);background:#F5F7FB}.cg-milestones tbody th{font-weight:600}.cg-milestones button{display:grid;gap:2px;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);font-family:inherit;min-height:36px;align-content:center;width:100%}.cg-milestones button span{font-size:11px;color:var(--ink3)}.cg-milestones button b{font-size:13px}.cg-milestones em{font-size:10px;font-style:normal;color:#9F2635}.cg-milestones tr.cg-tr-short{background:#FFF2F4}.cf-month{scroll-margin-top:95px}.cg-detail-head{margin-top:12px}
 @media(max-width:959.98px){.cf-glance{padding:12px;margin-top:10px}.cg-grid{grid-template-columns:34px repeat(12,minmax(0,1fr));gap:3px}.cg-year-axis{font-size:10px}.cg-month-axis{font-size:9px;letter-spacing:-.04em}.cg-cell{min-height:30px;border-radius:4px}.cg-value{display:none}.cg-symbol{font-size:12px}.cg-inspect{grid-template-columns:minmax(0,1fr);gap:9px;padding:10px}.cg-inspect-title{grid-template-columns:auto 1fr;align-items:center}.cg-inspect-title small{grid-column:1/-1}.cg-inspect-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.cg-inspect-metrics b{font-size:15px}.cg-jump{min-height:44px}.cg-head h3,.cg-detail-head h3{font-size:16px}.cg-milestones th,.cg-milestones td{padding:7px 4px;font-size:12px}.cg-milestones button b{font-size:12px}.cg-milestones button span{font-size:10px}.cg-milestones button{min-height:44px}}
 @media(max-width:360px){.cf-glance{padding:8px}.cg-grid{grid-template-columns:30px repeat(12,minmax(0,1fr));gap:2px}.cg-month-axis{font-size:8px}.cg-cell{min-height:28px}.cg-symbol{font-size:11px}.cg-milestones th,.cg-milestones td{font-size:11px}}
+.cg-short-label{display:block;color:#9F2635;font-size:10px;line-height:1.3}.cg-inspect{scroll-margin-top:95px}
 </style>
 </head>
 <body data-tab="home">
@@ -1252,7 +1253,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
           <h2>한눈에 보는 현금흐름 <span class="cap">금액 단위: 만원</span></h2>
           <div id="cfSummary" class="cf-summary"></div>
           <section class="cf-glance" aria-label="전체 자금 흐름 요약">
-            <div class="cg-head"><div><h3>43개월 자금 지도</h3><p>월을 누르면 해당 월의 금액과 납부 내역을 확인할 수 있습니다.</p></div><div class="cg-legend"><span><i class="cg-dot normal"></i>정상</span><span><i class="cg-dot pay"></i>납부</span><span><i class="cg-dot short"></i>부족</span></div></div>
+            <div class="cg-head"><div><h3>43개월 자금 지도</h3><p>칸의 숫자는 월중 최저 잔고(만원)입니다. 작은 화면에서는 색과 기호로 표시하며, 월을 누르면 실제 금액을 확인할 수 있습니다.</p></div><div class="cg-legend"><span><i class="cg-dot normal"></i>정상</span><span><i class="cg-dot pay"></i>납부</span><span><i class="cg-dot short"></i>부족</span></div></div>
             <div id="cfMap" class="cg-map"></div>
             <div id="cfInspect" class="cg-inspect" aria-live="polite"></div>
             <div class="cg-head cg-pay-head"><div><h3>중요 납부일만 모아보기</h3><p>현금 납부액과 거래 직후 잔고 · 부족이 처음 발생한 날도 포함</p></div><span class="cg-unit">만원</span></div>
@@ -2413,7 +2414,7 @@ function renderCashGlance(res){
   var events=res.events.filter(function(e){return e.dir<0||e===first;});
   $('cfMilestones').innerHTML='<table><thead><tr><th scope="col">일정</th><th scope="col">현금 출금</th><th scope="col">직후 잔고</th></tr></thead><tbody>'+events.map(function(e){
     var short=e.after<0;
-    return '<tr class="'+(short?'cg-tr-short':'')+'"><th scope="row"><button type="button" data-cg-month="'+e.ym+'" aria-label="'+esc(e.ym+' '+cfEventLabel(e)+' 확인')+'"><span>'+esc(dateLabel(e.ym,e.day))+'</span><b>'+esc(cfEventLabel(e))+(e===first?' <em>최초 부족</em>':'')+'</b></button></th><td class="cf-out">'+(e.dir<0?'−'+value(e.amt):'—')+'</td><td class="'+color(e.after)+'"><b>'+value(e.after)+'</b></td></tr>';
+    return '<tr class="'+(short?'cg-tr-short':'')+'"><th scope="row"><button type="button" data-cg-month="'+e.ym+'" aria-label="'+esc(e.ym+' '+cfEventLabel(e)+' 확인')+'"><span>'+esc(dateLabel(e.ym,e.day))+'</span><b>'+esc(cfEventLabel(e))+(e===first?' <em>최초 부족</em>':'')+'</b></button></th><td class="cf-out">'+(e.dir<0?'−'+value(e.amt):'—')+'</td><td class="'+color(e.after)+'"><b>'+value(e.after)+'</b>'+(short?'<small class="cg-short-label">부족</small>':'')+'</td></tr>';
   }).join('')+'</tbody></table>';
 }
 
@@ -2599,6 +2600,7 @@ document.addEventListener('click', function(e){
     var key=cgMonth.getAttribute('data-cg-month');cfSelected=key;renderCashGlance(cfLast);
     var newButton=$('cfMap').querySelector('[data-cg-month="'+key+'"]');
     if(newButton){try{newButton.focus({preventScroll:true});}catch(err){newButton.focus();}}
+    if(cgMonth.closest('#cfMilestones')&&$('cfInspect').scrollIntoView)$('cfInspect').scrollIntoView({block:'nearest'});
     return;
   }
   var cgJump=up('[data-cg-jump]');
