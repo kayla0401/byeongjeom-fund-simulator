@@ -68,7 +68,7 @@
 
   var START = { y: 2026, m: 12 };
   var END = { y: 2030, m: 6 };
-  var MAX_MONTHLY = 5000;     /* 월 저축 설정 상한(만원) — 역산 상한 */
+  var MAX_MONTHLY = 1000;     /* 월 저축 설정 상한(만원) — 역산 상한 */
   var EPS = 1e-6;
 
   /* ── 입력 스키마 ─────────────────────────────────────────────────────────── */
@@ -118,7 +118,7 @@
     { id: 'bonus', sec: 'funds', label: '연간 보너스·추가 적립', hint: '매년 12월 급여일에 1회 반영 (2030년은 아래 토글)' },
     { id: 'fees', sec: 'tax', label: '등기·법무사·인지세 등', hint: '부대비용' },
     { id: 'reserve', sec: 'tax', label: '인테리어·가전·이사 예비비', hint: '입주 때 쓸 돈' },
-    { id: 'midLoanPct', sec: 'mid', label: '중도금 집단대출 실행 비율', hint: '분양가의 60%가 중도금. 그중 대출로 돌리는 비율(0~60%). 나머지는 현금으로 냅니다.', unit: '%' },
+    { id: 'midLoanPct', sec: 'mid', label: '중도금 집단대출 실행 비율', hint: '분양가의 60%가 중도금. 전체 분양가 기준 대출 비율(0~60%). 나머지는 현금으로 냅니다.', unit: '%' },
     { id: 'midRate', sec: 'mid', label: '중도금 대출 금리', hint: '이자후불제, 연 %', unit: '%' },
     { id: 'rate', sec: 'loan', label: '잔금 대출 금리', hint: '연 % (입주 후 상환에 적용)', unit: '%' },
     { id: 'fundLoan', sec: 'loan', label: '주택도시기금 융자', hint: '공고상 전 타입 공통 9,000만원. 0으로 두면 미적용.' }
@@ -300,17 +300,20 @@
     var moveInNeed = price * 0.30 + midLoan;            /* 잔금 + 중도금 대환 */
     var fundApplied = Math.min(Math.max(0, num(s.fundLoan)), price * 0.30);
 
-    var balRoomByLtv = Math.max(0, ltvCap - midLoan);
+    /* Conservative planning assumption: total secured debt including fund loan. */
+    var totalCap = Math.min(ltvCap, limit);
+    fundApplied = Math.min(fundApplied, totalCap);
+    var bankRoom = Math.max(0, totalCap - fundApplied);
+    var refinancedMid = Math.min(midLoan, bankRoom);
     var balRoomByNeed = Math.max(0, price * 0.30 - fundApplied);
-    var balLoan = Math.min(balRoomByLtv, balRoomByNeed, limit);
-
-    var refinanceShort = Math.max(0, midLoan - ltvCap); /* 대환 한도 초과분 = 현금 상환 */
+    var balLoan = Math.min(Math.max(0, bankRoom - refinancedMid), balRoomByNeed);
+    var refinanceShort = Math.max(0, midLoan - refinancedMid);
     var balanceShort = Math.max(0, price * 0.30 - fundApplied - balLoan);
-    var moveInShort = refinanceShort + balanceShort;    /* 입주 때 현금으로 메워야 하는 대출 부족분 */
-
-    var debt = midLoan + fundApplied + balLoan;
+    var moveInShort = refinanceShort + balanceShort;
+    var debt = refinancedMid + fundApplied + balLoan;
     return {
       ltvPct: ltvPct, limit: limit, ltvCap: ltvCap,
+      totalCap: totalCap, refinancedMid: refinancedMid,
       midTarget: midTarget, midLoan: midLoan, midRequested: midRequested, midCapped: midCapped,
       fundRequested: Math.max(0, num(s.fundLoan)), fundApplied: fundApplied,
       fundCapped: Math.max(0, num(s.fundLoan)) > fundApplied + EPS,
@@ -373,6 +376,7 @@
     return {
       t: t, price: price, exp: exp, total: total,
       rounds: rounds, midDates: midDates,
+      totalCap: loan.totalCap, refinancedMid: loan.refinancedMid,
       midLoan: loan.midLoan, midRequested: loan.midRequested, midCapped: loan.midCapped,
       midSelf: midSelf, midCash: midCash, midInterest: midInterest,
       fundLoan: loan.fundApplied, fundRequested: loan.fundRequested, fundCapped: loan.fundCapped,
@@ -460,7 +464,7 @@
 
     /* 월별 집계 */
     var byMonth = {}, rows = [], m, j;
-    for (i = 0; i < MONTHS.length; i++) byMonth[MONTHS[i]] = { key: MONTHS[i], inflow: 0, outflow: 0, events: [], balEnd: 0, balMin: 0, shortage: false };
+    for (i = 0; i < MONTHS.length; i++) byMonth[MONTHS[i]] = { key: MONTHS[i], inflow: 0, outflow: 0, events: [], balEnd: 0, balMin: Infinity, shortage: false };
     for (i = 0; i < events.length; i++) {
       e = events[i];
       m = byMonth[e.ym];
@@ -569,6 +573,7 @@
     if (c.midLoan > 0) reasons.push('중도금 집단대출 ' + wonText(c.midLoan) + ' 실행 가정');
     if (c.fundLoan > 0) reasons.push('주택도시기금 융자 ' + wonText(c.fundLoan) + ' 병용·승계 확인 필요');
     if (c.balLoan > 0) reasons.push('입주 잔금대출 ' + wonText(c.balLoan) + ' 승인 가정');
+    if (s.firstHome) reasons.push('생애최초 감면이 입주 시 적용된다는 가정');
     if (num(s.extra) > 0) reasons.push('계약 전 추가 조달 ' + wonText(num(s.extra)) + ' 확보 가정');
     if (reasons.length) return { status: 'cond', label: '조건부 충족', reasons: reasons, minBal: res.minBal };
     return { status: 'ok', label: '자금 충족(가정상)', reasons: ['대출 없이 자체 자금으로 충당'], minBal: res.minBal };
