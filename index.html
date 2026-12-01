@@ -699,6 +699,30 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
 }
 @media(max-width:360px){.wrap{padding-left:12px;padding-right:12px}.mobar{padding-left:8px;padding-right:8px}.mobar .mk{display:none}.hero{padding:18px 14px}.hero-big b{font-size:38px}.hero-action button{flex-basis:100%}.kpi{padding:12px 10px}.kpi-top .icwrap{display:none}.section-note{max-width:40%}.stress-grid{grid-template-columns:1fr}.card{padding:15px 12px}.heat .cell{font-size:8px}.stackrow{grid-template-columns:40px minmax(0,1fr) 68px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+/* V4.1 — cashflow detail: readable yearly ledger + responsive month cards */
+.cashflow-card{min-width:0}.cf-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.cf-kpi{padding:16px;border-radius:14px;background:#F5F7FB;border:1px solid var(--line);min-width:0;display:grid;gap:6px;color:var(--ink)}
+.cf-kpi>span{color:var(--ink3);font-size:13px;font-weight:700}.cf-kpi strong{font-size:clamp(20px,2.1vw,29px);font-variant-numeric:tabular-nums;letter-spacing:-.04em;overflow-wrap:anywhere}.cf-kpi small{font-size:12px;line-height:1.45;color:var(--ink3)}
+.cf-positive{color:#087D69!important}.cf-negative,.cf-out{color:#B83A43!important}.cf-kpi.cf-negative{background:#FFF5F6;border-color:#F0CED3}
+.cf-toolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 8px}.cf-filters,.cf-tools{display:flex;gap:6px;flex-wrap:wrap}
+.cf-toolbar button{background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:9px;color:var(--ink2);font-size:13px;font-weight:700;min-height:44px;cursor:pointer}
+.cf-filters button[aria-pressed=true]{background:#253D9B;color:#fff;border-color:#253D9B}.cf-count{font-size:12px;color:var(--ink3);margin-bottom:10px}
+#tbl{border:0;overflow:visible;background:transparent;margin:0;display:grid;gap:12px}.cf-year{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.cf-year>summary{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,3fr) 15px;gap:12px;align-items:center;cursor:pointer;padding:16px;background:#EEF2F8;list-style:none}
+.cf-year>summary::-webkit-details-marker,.cf-events>summary::-webkit-details-marker{display:none}.cf-year>summary:after,.cf-events>summary:after{content:'＋';font-size:15px;color:var(--ink3);justify-self:end}.cf-year[open]>summary:after,.cf-events[open]>summary:after{content:'−'}
+.cf-year-title{display:grid;gap:4px}.cf-year-title b{font-size:19px;color:var(--ink)}.cf-year-title span{font-size:12px;color:var(--ink3)}
+.cf-year-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cf-metric{min-width:0;display:grid;gap:4px;font-variant-numeric:tabular-nums}.cf-metric span{font-size:11px;color:var(--ink3);font-weight:600}.cf-metric b{font-size:15px;letter-spacing:-.025em;overflow-wrap:anywhere}
+.cf-months{display:grid}.cf-month{min-width:0;display:grid;grid-template-columns:minmax(130px,1.2fr) minmax(0,4fr);gap:8px 16px;padding:13px 16px;border-bottom:1px solid var(--line);border-left:3px solid transparent}.cf-month:last-child{border-bottom:0}
+.cf-month.is-pay{background:#FFFCF6;border-left-color:#D6A354}.cf-month.is-short{background:#FFF5F6;border-left-color:#B83A43}
+.cf-month-head{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;min-width:0}.cf-month-head>b{font-size:15px;color:var(--ink)}.cf-status,.cf-tag{font-size:11px;font-weight:700;padding:3px 6px;border-radius:5px;line-height:1.4}
+.cf-status.cf-bad{background:#FBE0E4;color:#9F2635}.cf-status.cf-warn{background:#F9E8C9;color:#885612}.cf-status.cf-neutral{color:var(--ink3);background:#F1F4F8}.cf-tags{display:flex;flex-wrap:wrap;gap:4px;width:100%}
+.cf-tag-pay{background:#F8E8CC;color:#805414}.cf-tag-in{background:#E6F3F0;color:#087363}
+.cf-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:center}.cf-metrics .cf-metric:last-child{border-left:1px solid var(--line);padding-left:8px}.cf-metrics .cf-metric:last-child b{font-weight:800}
+.cf-events{grid-column:1/-1}.cf-events>summary{display:flex;justify-content:space-between;align-items:center;min-height:32px;font-size:12px;font-weight:700;color:var(--indigo-600);cursor:pointer;list-style:none}
+.cf-event-list{border:1px solid var(--line);background:#fff;padding:6px 10px;border-radius:9px}.cf-event{display:grid;grid-template-columns:40px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:9px 0;font-size:12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.cf-event:last-child{border-bottom:0}.cf-event>span:last-child,.cf-event>b{text-align:right;overflow-wrap:anywhere}.cf-day{color:var(--ink3)}.cf-empty{padding:28px;text-align:center;color:var(--ink3);background:#F5F7FB;border-radius:12px}
+.cf-reference{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:959.98px){.cf-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cf-kpi{padding:12px}.cf-kpi strong{font-size:23px}.cf-kpi small{font-size:11px}.cf-year>summary{grid-template-columns:minmax(0,1fr) 16px;gap:10px;padding:13px}.cf-year-title{display:flex;align-items:center;gap:8px}.cf-year>summary:after{grid-column:2;grid-row:1}.cf-year-totals{grid-column:1/-1;gap:6px}.cf-year-totals .cf-metric b{font-size:13px}.cf-year-totals .cf-metric span{font-size:10.5px}.cf-month{grid-template-columns:1fr;padding:12px;gap:10px}.cf-tags{width:auto}.cf-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cf-metrics .cf-metric{background:rgba(255,255,255,.7);padding:9px;border-radius:8px;border:1px solid var(--line)}.cf-metrics .cf-metric:last-child{padding-left:9px}.cf-metric span{font-size:12px}.cf-metric b{font-size:16px}.cf-event{grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);font-size:12px;gap:5px}.cf-event>span:last-child{grid-column:2/-1;color:var(--ink3)}.cf-event>span.cf-negative:last-child{color:#B83A43!important}.cf-events>summary{min-height:44px}.cf-reference{grid-template-columns:1fr}.tabbar button{flex:1;min-width:0;font-size:10px;white-space:nowrap}.cf-toolbar button{padding:9px 10px;font-size:12px}}
+@media(max-width:360px){.cf-kpi strong{font-size:19px}.cf-kpi>span{font-size:12px}.cf-toolbar{gap:6px}.cf-toolbar button{padding:8px}.cf-year-totals .cf-metric b{font-size:12px}.cf-metrics .cf-metric{padding:7px}.cf-metric b{font-size:14px}}
 </style>
 </head>
 <body data-tab="home">
@@ -1203,7 +1227,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
     <section class="view" id="view-detail" role="tabpanel" aria-label="상세표">
       <div class="vhead">
         <div>
-          <h1>상세표 · 계산 기준</h1>
+          <span class="eyebrow">CASH FLOW · MONTH BY MONTH</span><h1>월별 현금흐름 상세</h1>
           <div class="sub" id="tblTitle">2026.12 ~ 2030.06 현금흐름</div>
         </div>
         <div class="tools">
@@ -1212,13 +1236,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
       </div>
 
       <div class="bento" style="margin-top:0">
-        <div class="card span8">
-          <h2><span class="dot"></span>43개월 현금흐름</h2>
-          <p class="lead">매달 저축액이 급여일에 들어오고, 납부일마다 돈이 나갑니다. 납부 직후 잔고가 한 번이라도 0 아래로 내려가면 자금 부족입니다.</p>
-          <div class="tbl" id="tbl" style="border:0;margin-top:4px"></div>
+        <div class="card span12 cashflow-card">
+          <h2>한눈에 보는 현금흐름 <span class="cap">금액 단위: 만원</span></h2>
+          <div id="cfSummary" class="cf-summary"></div>
+          <p class="lead">월말에 돈이 남아도 월중에 잔고가 마이너스가 될 수 있습니다. 월중 최저 잔고가 0 미만이면 부족으로 표시합니다.</p>
+          <div class="cf-toolbar">
+            <div class="cf-filters" role="group" aria-label="월별 현금흐름 필터">
+              <button type="button" data-cf-filter="all" aria-pressed="true">전체</button>
+              <button type="button" data-cf-filter="pay" aria-pressed="false">납부 월</button>
+              <button type="button" data-cf-filter="short" aria-pressed="false">부족 월</button>
+            </div>
+            <div class="cf-tools"><button type="button" id="cfExpand">연도 모두 펼치기</button><button type="button" id="cfCollapse">접기</button></div>
+          </div>
+          <div class="cf-count" id="cfCount" role="status" aria-live="polite"></div>
+          <div class="tbl" id="tbl"></div>
         </div>
 
-        <div class="colstack span4">
+        <div class="colstack span12 cf-reference">
           <div class="card">
             <h2><span class="dot" style="background:#5269DF"></span>주요 지표</h2>
             <div class="kv" id="kv"></div>
@@ -1263,6 +1297,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
   <button type="button" role="tab" data-tab="setup" aria-selected="false"><svg class="ic"><use href="#i-sliders"/></svg>자금 설정</button>
   <button type="button" role="tab" data-tab="compare" aria-selected="false"><svg class="ic"><use href="#i-bars"/></svg>비교 분석</button>
   <button type="button" role="tab" data-tab="schedule" aria-selected="false"><svg class="ic"><use href="#i-cal"/></svg>납부 일정</button>
+  <button type="button" role="tab" data-tab="detail" aria-selected="false"><svg class="ic"><use href="#i-table"/></svg>상세표</button>
 </nav>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -2324,36 +2359,47 @@ function renderYearFlow(out){
   }).join('');
 }
 
-function renderTable(res){
-  var html = '<table class="dtable"><thead><tr><th>시기</th><th class="hide-m">입금</th><th>납부</th><th>잔고</th><th class="hide-m">비고</th></tr></thead><tbody>';
-  var curY = null, yIn = 0, yOut = 0, yEnd = 0;
-  function flushYear(y){
-    if (!y) return;
-    html += '<tr class="yr"><td>' + y + ' 합계</td><td class="hide-m">' + (yIn > 0 ? '+' + plain(yIn) : '–') + '</td><td>' + (yOut > 0 ? '-' + plain(yOut) : '–') + '</td><td>' + plain(yEnd) + '</td><td class="hide-m"></td></tr>';
-  }
-  res.rows.forEach(function(r){
-    var y = r.key.slice(0, 4);
-    if (y !== curY){
-      if (curY) flushYear(curY);
-      curY = y; yIn = 0; yOut = 0;
-      html += '<tr class="yr"><td colspan="5">' + y + '년</td></tr>';
-    }
-    yIn += r.inflow; yOut += r.outflow; yEnd = r.balEnd;
-    var note = r.events.filter(function(e){ return e.dir < 0; })
-      .map(function(e){ return dateLabel(e.ym, e.day) + ' ' + e.label + ' ' + plain(e.amt) + '만'; }).join(' · ');
-    var cls = r.shortage ? 'neg' : (r.ev ? 'pay' : '');
-    html += '<tr class="' + cls + '">' +
-      '<td>' + r.key.replace('-', '.') + '<span class="mnote">' + (note || '') + '</span></td>' +
-      '<td class="hide-m"><span class="in">' + (r.inflow > 0 ? '+' + plain(r.inflow) : '–') + '</span></td>' +
-      '<td><span class="out">' + (r.outflow > 0 ? '-' + plain(r.outflow) : '–') + '</span></td>' +
-      '<td>' + plain(r.balEnd) + (r.shortage && r.balMin < r.balEnd ? ' ↓' + plain(r.balMin) : '') + '</td>' +
-      '<td class="note hide-m">' + note + '</td>' +
-    '</tr>';
+var cfFilter='all', cfLast=null;
+function renderTable(res, resetYears){
+  cfLast=res;
+  var root=$('tbl');
+  var old={};
+  if(!resetYears) Array.prototype.forEach.call(root.querySelectorAll('details.cf-year'),function(d){old[d.getAttribute('data-year')]=d.open;});
+  var rows=res.rows, pay=rows.filter(function(r){return r.events.some(function(e){return e.dir<0;});}), shorts=rows.filter(function(r){return r.shortage;});
+  var allIn=rows.reduce(function(a,r){return a+r.inflow;},0), allOut=rows.reduce(function(a,r){return a+r.outflow;},0);
+  function signedAmt(v){return v===0?'0':signed(v);}
+  function cls(v){return v<0?'cf-negative':'';}
+  function kpi(name,value,sub,cl){return '<div class="cf-kpi '+(cl||'')+'"><span>'+name+'</span><strong>'+value+'</strong><small>'+sub+'</small></div>';}
+  $('cfSummary').innerHTML=kpi('전체 입금','+'+plain(allIn),'시작 현금 '+plain(res.startBal)+' 별도','cf-positive')+kpi('전체 출금','−'+plain(allOut),'계약·중도금·입주 비용','cf-out')+kpi('입주 후 예상 잔고',plain(res.finalBal),'계획 종료 시점',cls(res.finalBal))+kpi('최대 부족액',plain(Math.max(0,-res.minBal)),shorts.length+'개월 부족'+(res.firstShortage?' · 최초 '+res.firstShortage.ym.replace('-','.') :''),res.minBal<0?'cf-negative':'cf-positive');
+  var counts={all:rows.length,pay:pay.length,short:shorts.length};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cf-filter]'),function(b){
+    var key=b.getAttribute('data-cf-filter'),label={all:'전체',pay:'납부 월',short:'부족 월'}[key];
+    b.textContent=label+' '+counts[key];b.setAttribute('aria-pressed',String(key===cfFilter));
   });
-  flushYear(curY);
-  html += '</tbody></table>';
-  $('tbl').innerHTML = html;
-  $('tblTitle').textContent = E.MONTHS[0].replace('-', '.') + ' ~ ' + E.MONTHS[E.MONTHS.length - 1].replace('-', '.') + ' 현금흐름 (' + res.monthsCount + '개월)';
+  var selected=cfFilter==='pay'?pay:cfFilter==='short'?shorts:rows;
+  $('cfCount').textContent=selected.length+' / '+rows.length+'개월 표시 · 연도별 합계는 필터와 무관한 전체 금액';
+  var years={};rows.forEach(function(r){var y=r.key.slice(0,4);(years[y]||(years[y]=[])).push(r);});
+  function metric(name,value,cl){return '<div class="cf-metric '+(cl||'')+'"><span>'+name+'</span><b>'+value+'</b></div>';}
+  function tag(e){
+    var names={contract:'계약금',movein:'잔금·입주',deposit:'보증금 회수',extra:'추가 조달',bonus:'보너스'};
+    var name=e.kind==='mid'?(e.label.match(/중도금 \d+차/)||['중도금'])[0]:names[e.kind];
+    return name?'<span class="cf-tag '+(e.dir<0?'cf-tag-pay':'cf-tag-in')+'">'+esc(name)+'</span>':'';
+  }
+  function month(r){
+    var important=r.events.some(function(e){return e.dir<0;}), status=r.shortage?'부족':important?'납부':'정상';
+    var tags=r.events.map(tag).join('');
+    var events=r.events.map(function(e){return '<div class="cf-event"><span class="cf-day">'+e.day+'일</span><span class="cf-event-name">'+esc(e.label)+'</span><b class="'+(e.dir>0?'cf-positive':'cf-out')+'">'+signedAmt(e.dir*e.amt)+'</b><span class="'+cls(e.after)+'">잔고 '+plain(e.after)+'</span></div>';}).join('');
+    return '<article class="cf-month '+(r.shortage?'is-short':important?'is-pay':'')+'" data-month="'+r.key+'"><div class="cf-month-head"><b>'+r.key.slice(5)+'월</b><span class="cf-status '+(r.shortage?'cf-bad':important?'cf-warn':'cf-neutral')+'">'+status+'</span><div class="cf-tags">'+tags+'</div></div><div class="cf-metrics">'+metric('입금',signedAmt(r.inflow),'cf-positive')+metric('출금',signedAmt(-r.outflow),'cf-out')+metric('월말 잔고',plain(r.balEnd),cls(r.balEnd))+metric('월중 최저',plain(r.balMin),cls(r.balMin))+'</div><details class="cf-events"><summary>납부·입금 내역 '+r.events.length+'건</summary><div class="cf-event-list">'+events+'</div></details></article>';
+  }
+  var html=Object.keys(years).map(function(y){
+    var full=years[y], visible=selected.filter(function(r){return r.key.slice(0,4)===y;});
+    if(!visible.length)return '';
+    var yin=full.reduce(function(a,r){return a+r.inflow;},0),yout=full.reduce(function(a,r){return a+r.outflow;},0),end=full[full.length-1].balEnd;
+    var open=Object.prototype.hasOwnProperty.call(old,y)?old[y]:true;
+    return '<details class="cf-year" data-year="'+y+'"'+(open?' open':'')+'><summary><div class="cf-year-title"><b>'+y+'년</b><span>'+visible.length+'개월 표시</span></div><div class="cf-year-totals">'+metric('연간 입금',signedAmt(yin),'cf-positive')+metric('연간 출금',signedAmt(-yout),'cf-out')+metric('연말·종료 잔고',plain(end),cls(end))+'</div></summary><div class="cf-months">'+visible.map(month).join('')+'</div></details>';
+  }).join('');
+  root.innerHTML=html||'<div class="cf-empty">'+(cfFilter==='short'?'부족한 달이 없습니다.':'해당 조건의 월이 없습니다.')+'</div>';
+  $('tblTitle').textContent=E.MONTHS[0].replace('-','.')+' ~ '+E.MONTHS[E.MONTHS.length-1].replace('-','.')+' 현금흐름 ('+rows.length+'개월)';
 }
 
 function renderKv(out){
@@ -2490,6 +2536,10 @@ document.addEventListener('click', function(e){
   var t = e.target;
   function up(sel){ return t.closest ? t.closest(sel) : null; }
 
+  var cfBtn=up('[data-cf-filter]');
+  if(cfBtn&&cfLast){cfFilter=cfBtn.getAttribute('data-cf-filter');renderTable(cfLast,true);return;}
+  var cfToggle=up('#cfExpand,#cfCollapse');
+  if(cfToggle){Array.prototype.forEach.call($('tbl').querySelectorAll('details.cf-year'),function(d){d.open=cfToggle.id==='cfExpand';});return;}
   var segBtn = up('.seg button');
   if (segBtn){
     var seg = segBtn.closest('.seg');
