@@ -848,7 +848,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
         <div class="card span8 flow-card">
           <h2><span class="dot"></span>월별 현금흐름<span class="cap" id="flowCap">2026.12 ~ 2030.06 · 43개월</span>
             <button class="more" type="button" data-goto="detail">43개월 상세표 →</button></h2>
-          <div class="chartbox" id="chartBox"><svg id="flowSvg" viewBox="0 0 760 220" preserveAspectRatio="none" role="img" aria-label="월별 잔고 추이"></svg>
+          <div class="chartbox" id="chartBox"><svg id="flowSvg" viewBox="0 0 760 220" preserveAspectRatio="none" role="img" aria-label="월말 잔고와 월중 최저 잔고 추이"></svg>
             <div class="xaxis" id="flowAxis"></div>
           </div>
           <div class="legend"><span><i class="ln" style="background:#5269DF"></i>월말 잔고</span><span><i class="ln" style="background:#EAA343"></i>월중 최저 잔고</span><span><i class="ln" style="background:#E66B72"></i>0원 아래</span></div>
@@ -1814,62 +1814,33 @@ function renderFlow(res){
   var svg = $('flowSvg');
   if (!svg) return;
   var rows = res.rows, n = rows.length;
-  var W = 760, H = 220, pt = 14, pb = 18;
-  var vals = rows.map(function(r){ return r.balEnd; });
-  var maxV = Math.max.apply(null, vals.concat([0]));
-  var minV = Math.min.apply(null, vals.concat([0]));
-  if (maxV - minV < 1) maxV = minV + 1;
-  var span = maxV - minV;
-  var x = function(i){ return n > 1 ? i / (n - 1) * W : 0; };
-  var y = function(v){ return pt + (1 - (v - minV) / span) * (H - pt - pb); };
-
-  var line = '', area = '', i;
-  for (i = 0; i < n; i++){
-    var px = x(i).toFixed(1), py = y(rows[i].balEnd).toFixed(1);
-    line += (i === 0 ? 'M' : 'L') + px + ' ' + py + ' ';
-  }
-  area = line + 'L' + W + ' ' + (H - pb) + ' L0 ' + (H - pb) + ' Z';
-
-  var dots = '';
-  for (i = 0; i < n; i++){
-    if (rows[i].balEnd < 0){
-      dots += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(rows[i].balEnd).toFixed(1) + '" r="3.4" fill="#E66B72" vector-effect="non-scaling-stroke"/>';
-    }
-  }
-
-  var minIdx = 0;
-  for (i = 0; i < n; i++){ if (rows[i].balEnd === Math.min.apply(null, vals)) { minIdx = i; break; } }
-  var mEv = res.minEvent;
-  if (mEv){
-    for (i = 0; i < n; i++){ if (rows[i].key === mEv.ym) { minIdx = i; break; } }
-  } else {
-    minIdx = -1;
-  }
-
-  var zeroY = y(0);
-  var midY = y(minV + span * 0.5);
-
-  svg.innerHTML =
-    '<defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="#5269DF" stop-opacity=".26"/>' +
-      '<stop offset="72%" stop-color="#5269DF" stop-opacity=".05"/>' +
-      '<stop offset="100%" stop-color="#5269DF" stop-opacity="0"/>' +
-    '</linearGradient></defs>' +
-    '<line x1="0" y1="' + midY.toFixed(1) + '" x2="' + W + '" y2="' + midY.toFixed(1) + '" stroke="#F0F3F8" stroke-width="1" vector-effect="non-scaling-stroke"/>' +
-    '<path d="' + area + '" fill="url(#fg)"/>' +
-    '<line x1="0" y1="' + zeroY.toFixed(1) + '" x2="' + W + '" y2="' + zeroY.toFixed(1) + '" stroke="#B7C2D2" stroke-width="1" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>' +
-    '<path d="' + line + '" fill="none" stroke="#5269DF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' +
-    (minIdx >= 0
-      ? '<line x1="' + x(minIdx).toFixed(1) + '" y1="' + pt + '" x2="' + x(minIdx).toFixed(1) + '" y2="' + (H - pb) + '" stroke="#EAA343" stroke-width="1.2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
-        '<circle cx="' + x(minIdx).toFixed(1) + '" cy="' + y(rows[minIdx].balEnd).toFixed(1) + '" r="4.4" fill="#fff" stroke="#EAA343" stroke-width="2.6" vector-effect="non-scaling-stroke"/>'
-      : '') +
-    dots;
-
-  var marks = [0, 12, 24, 36, n - 1];
-  $('flowAxis').innerHTML = axisHTML(marks.map(function(idx){
-    return { label: rows[idx].key.replace('-', '.'), pct: idx / (n - 1) * 100 };
-  }));
-
+  var measured = $('chartBox').clientWidth;
+  var W = Math.max(260,Math.min(1100,measured || (window.innerWidth < 960 ? window.innerWidth - 64 : 640)));
+  var H = W < 480 ? 224 : 260, left = 58, right = 12, pt = 18, pb = 34;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  var vals = rows.map(function(r){return r.balEnd;});
+  var lows = rows.map(function(r){return r.balMin;});
+  var maxV = Math.max.apply(null, vals.concat(lows,[0]));
+  var minV = Math.min.apply(null, vals.concat(lows,[0]));
+  if(maxV-minV<1)maxV=minV+1;
+  var x=function(i){return left+i/Math.max(1,n-1)*(W-left-right);};
+  var y=function(v){return pt+(1-(v-minV)/(maxV-minV))*(H-pt-pb);};
+  function path(arr){return arr.map(function(v,i){return (i===0?'M':'L')+x(i).toFixed(2)+' '+y(v).toFixed(2);}).join(' ');}
+  function label(v){return (v<0?'-':'')+fmtShort(v);}
+  var zeroY=y(0), line=path(vals), lowLine=path(lows);
+  var area=line+' L'+x(n-1)+' '+zeroY+' L'+x(0)+' '+zeroY+' Z';
+  var ticks=[minV,minV+(maxV-minV)/2,maxV,0].sort(function(a,b){return a-b;}).filter(function(v,i,a){return v===0||Math.abs(v)/(maxV-minV)>.09&&(i===0||Math.abs(v-a[i-1])/(maxV-minV)>.09);});
+  var grid=ticks.map(function(v){var yy=y(v);return '<line x1="'+left+'" x2="'+(W-right)+'" y1="'+yy+'" y2="'+yy+'" stroke="'+(v===0?'#9AA8BC':'#E4E9F1')+'" stroke-dasharray="'+(v===0?'5 4':'2 4')+'"/><text x="'+(left-7)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#53637B">'+esc(label(v))+'</text>';}).join('');
+  var mEv=res.minEvent;
+  var markers=rows.map(function(r,i){return r.balMin<0?'<circle cx="'+x(i)+'" cy="'+y(r.balMin)+'" r="3.5" fill="#B83A43"><title>'+esc(r.key+' 최저 '+won(r.balMin))+'</title></circle>':'';}).join('');
+  var marks=W<480?[0,12,24,n-1]:[0,12,24,36,n-1];
+  var dates=marks.map(function(i,j){return '<text x="'+x(i)+'" y="'+(H-7)+'" text-anchor="'+(j===0?'start':j===marks.length-1?'end':'middle')+'" font-size="11" fill="#53637B">'+esc(rows[i].key.replace('-','.'))+'</text>';}).join('');
+  svg.innerHTML='<defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5269DF" stop-opacity=".18"/><stop offset="100%" stop-color="#5269DF" stop-opacity=".03"/></linearGradient></defs>'
+    +grid+'<path d="'+area+'" fill="url(#fg)"/><path d="'+lowLine+'" fill="none" stroke="#A56A20" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round"/><path d="'+line+'" fill="none" stroke="#435ACD" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
+    +markers+dates;
+  $('flowAxis').innerHTML='';
+  $('flowAxis').style.display='none';
   $('flowCap').textContent = rows[0].key.replace('-', '.') + ' ~ ' + rows[n - 1].key.replace('-', '.') + ' · ' + n + '개월';
   $('flowChips').innerHTML =
     '<span class="chip warn">최저 ' + fmt(res.minBal) + '원' + (mEv ? ' (' + dateLabel(mEv.ym, mEv.day) + ')' : '') + '</span>' +
