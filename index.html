@@ -657,6 +657,48 @@ noscript{display:block;padding:14px;background:#FFF3CD;color:#6B4A00;font-size:1
 #stressRows div{align-items:flex-start;gap:12px;padding:12px 0}#stressRows b{white-space:normal;text-align:right}
 button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:3px solid #5269DF;outline-offset:3px}
 @media(max-width:959.98px){.card>h2{font-size:16px}.kpi-top{font-size:12px}.kpi-big{font-size:21px}.kpi-foot{font-size:12px}.dtable th,.dtable td,.stbl th,.stbl td{font-size:12px}.heat .cell{font-size:10px}.xaxis span,.legend,.heatlegend{font-size:12px}.mobar .mm span{font-size:11px}.mobar .tt span{font-size:12px}#stressRows div{flex-direction:column;gap:4px}#stressRows b{text-align:left}.hero-when{font-size:13px}}
+/* V4 — editorial finance dashboard / mobile first */
+:root{--bg:#F3F5F9;--surface:#fff;--ink:#111C31;--ink2:#35435B;--ink3:#53637B;--indigo:#435ACD;--indigo-600:#3349B5;--line:#E0E6EF;--r-lg:24px;--r-md:20px;--sh:0 2px 8px rgba(24,39,75,.035)}
+.wrap{max-width:1420px;padding:34px 34px 48px}.rail{background:#142540}.railnav button.on{background:#31476D}
+.vhead{margin-bottom:24px}.vhead h1{font-size:30px;line-height:1.25;letter-spacing:-.045em}.vhead .sub{font-size:13px;line-height:1.55}
+.eyebrow{display:block;color:var(--indigo-600);font-size:11px;font-weight:800;letter-spacing:.085em;line-height:1.4;margin-bottom:6px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:25px 0 0;min-width:0}
+.section-head h2{font-size:21px;line-height:1.25;font-weight:800;letter-spacing:-.04em}.section-note{font-size:12px;color:var(--ink3);font-weight:600;text-align:right}
+.hero{background:#142640;padding:32px;gap:28px;box-shadow:0 10px 26px rgba(24,39,75,.13)}.hero:after{background:radial-gradient(circle,rgba(82,105,223,.24),transparent 65%)}
+.hero-big{flex-wrap:wrap;gap:4px 8px}.hero-big b{font-size:clamp(38px,4.2vw,60px);font-weight:800}.hero-big .delta:empty{display:none}.hero-lab{font-size:15px;color:#C6D4EA}.hero-when{font-size:13px;color:#B9C8E2}
+.hero-verdict span{font-size:13px;line-height:1.7}.hero-verdict b{font-size:15px}
+.hero-action{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.hero-action button{min-height:46px;padding:10px 14px;border-radius:11px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.hero-cta{background:#fff;color:#172B4D;border:1px solid #fff}.hero-secondary{background:transparent;color:#E5EDFA;border:1px solid #60718F}
+.hero-stats dt,.prog-lab,.prog-foot{font-size:12px;color:#B9C8E2}.hero-stats dd{font-size:14px}.hero-stats dd span{font-size:12px}
+.hero-side{border-radius:16px;padding:20px;align-self:center}.hero-side li{font-size:13px}.hero-side li b{font-size:14px}
+.kpis{margin-top:12px;gap:14px}.kpi{padding:18px 20px;min-height:142px;border:1px solid var(--line);box-shadow:var(--sh);border-radius:16px}
+.kpi-top{font-size:13px;line-height:1.4;align-items:flex-start}.kpi-top .icwrap{background:#E8EDFA}.kpi-big{font-size:30px;line-height:1.18;overflow-wrap:anywhere}.kpi-big small{font-size:13px;white-space:nowrap}.kpi-foot{font-size:13px;line-height:1.55}
+.kpi-foot.pos{color:var(--ok)!important}.kpi-foot.neg{color:var(--bad)!important}.kpi-foot.warnc{color:var(--warn)!important}
+.kpi.k-bad,.kpi.k-warn,.kpi.k-ok{border-left-width:1px;border-top:3px solid var(--line)}.kpi.k-bad{border-top-color:var(--bad)}.kpi.k-warn{border-top-color:var(--warn)}.kpi.k-ok{border-top-color:var(--ok)}
+.home-grid{margin-top:0;gap:16px}.home-grid .section-head{margin-top:20px;margin-bottom:-4px}
+.card{padding:22px;border-radius:18px;min-width:0}.card>h2{font-size:17px;line-height:1.4;letter-spacing:-.025em}.card>h2 .cap{font-size:12px;line-height:1.5}.card>h2 .more{font-size:12px}.card .lead,.hint{font-size:13px;line-height:1.65}
+.action-card{border-top:3px solid var(--indigo)}.risk-card{border-top:3px solid #B83A43}.actionrow{font-size:14px;line-height:1.65;padding:14px;border-radius:12px}.actionrow .an{width:24px;height:24px;font-size:12px}.actionrow button.link{display:block;margin:8px 0 0;min-height:44px;font-size:13px;color:var(--indigo-600)}
+.warnlist{margin-top:12px}.mini div{font-size:13px;gap:12px}.mini b{white-space:normal;text-align:right;min-width:0;overflow-wrap:anywhere}.mini span{min-width:0}
+.chartbox{margin-top:16px}.chartbox svg{height:auto}.xaxis span{font-size:11px}.legend,.heatlegend{font-size:12px;line-height:1.5}
+.dl div{white-space:normal;line-height:1.4}.dl b{white-space:nowrap}.donut-row{flex-direction:column;gap:14px}.dl{width:100%}
+.stackrow .t,.stackrow .v{font-size:12px}.stackrow .t em{font-size:11px}.stackrow{min-height:38px}.tl .n{font-size:13px}.tl .a{font-size:16px}
+.stress-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.stress-item{display:flex;flex-direction:column;min-width:0;padding:15px;border-radius:12px;border:1px solid var(--line);background:#F8FAFD}.stress-item.danger{border-color:#EBCBD0;background:#FFF8F8}
+.stress-name{font-size:13px;font-weight:800;color:var(--ink2)}.stress-item strong{font-size:23px;letter-spacing:-.04em;margin-top:10px;line-height:1.2;overflow-wrap:anywhere}.stress-caption{font-size:12px;color:var(--ink3);margin-top:3px}.stress-meta{display:grid;gap:5px;font-size:12px;color:var(--ink3);margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.stress-meta span{display:flex;justify-content:space-between;gap:8px}.stress-meta b{color:var(--ink);text-align:right}.stress-meta b.neg{color:var(--bad)}
+.icard-t{font-size:17px}.icard-b{padding-bottom:20px}.field .hint{font-size:13px}.seg button{font-size:13px}.seg button.on{background:#E8EDFA;color:#253D9B;box-shadow:none}.pbtn{font-size:12px}.trow{font-size:13px}.trow.head{font-size:12px}
+@media(min-width:960px) and (max-width:1279px){.hero{padding:26px;grid-template-columns:minmax(0,1fr) 265px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:26px}.stress-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:959.98px){
+ .wrap{padding:0 16px 24px}.vhead{margin-top:18px;margin-bottom:16px}.vhead h1{font-size:25px}.vhead .sub{font-size:12px}.vhead .tools{gap:8px}.vhead .tools .pill{font-size:12px}
+ .hero{padding:22px 18px;gap:14px;border-radius:20px}.hero-big b{font-size:44px}.hero-lab{font-size:14px}.hero-action button{flex:1 1 125px}.hero-stats dt{font-size:12px}.hero-stats dd{font-size:13px}.hero-stats{gap:12px 0}.hero-stats div{min-width:0;overflow-wrap:anywhere}
+ .hero-side{display:block;padding:14px;border-radius:12px}.hero-side .hs-lab{margin-bottom:8px}.hero-side li{font-size:12px}.hero-side ul{gap:6px}.hero-side li b{font-size:12px}.hs-foot{font-size:11px;margin-top:8px}
+ .section-head{margin-top:23px;align-items:flex-start}.section-head h2{font-size:19px}.section-note{font-size:11px;max-width:38%}.eyebrow{font-size:10px}.home-grid{gap:12px}
+ .kpis{gap:10px}.kpi{padding:14px 12px;min-height:132px}.kpi-top{font-size:12px;gap:6px}.kpi-big{font-size:clamp(19px,5.4vw,26px)}.kpi-foot{font-size:12px}.kpi-big small{font-size:11px}
+ .card{padding:18px 15px}.card>h2{font-size:16px}.actionrow{padding:12px;font-size:13px}.stress-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stress-item{padding:12px}.stress-item strong{font-size:19px}.stress-meta span{display:block}.stress-meta b{display:block;text-align:left;font-size:13px}
+ .mobar .mrow{gap:7px}.mobar .mmetrics{gap:7px}.mobar .mm b{font-size:12px}.mobar .tt b{font-size:13px}.mobar .tt span{font-size:11px}
+ .tabbar button{font-size:11px;min-height:52px}.tabbar button.on{background:#E8EDFA;color:#253D9B}.icard-t{font-size:16px}
+ #tbl,#cmp,#scenRows{max-width:100%;overflow-x:auto}.trow{font-size:12px}.trow.head{font-size:11px}.chartbox svg{min-height:150px}.xaxis span{font-size:11px}
+}
+@media(max-width:360px){.wrap{padding-left:12px;padding-right:12px}.mobar{padding-left:8px;padding-right:8px}.mobar .mk{display:none}.hero{padding:18px 14px}.hero-big b{font-size:38px}.hero-action button{flex-basis:100%}.kpi{padding:12px 10px}.kpi-top .icwrap{display:none}.section-note{max-width:40%}.stress-grid{grid-template-columns:1fr}.card{padding:15px 12px}.heat .cell{font-size:8px}.stackrow{grid-template-columns:40px minmax(0,1fr) 68px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body data-tab="home">
@@ -723,7 +765,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
     <section class="view active" id="view-home" role="tabpanel" aria-label="홈">
       <div class="vhead">
         <div>
-          <h1>자금 대시보드</h1>
+          <span class="eyebrow">MY HOME PLAN · 2026–2030</span><h1>내 집 마련 자금플랜</h1>
           <div class="sub" id="homeSub">병점복합타운 주복1블록 · 계약 2027.03 · 입주 2030.06(예정)</div>
         </div>
         <div class="tools">
@@ -749,7 +791,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
             <b id="vLabel">—</b>
             <span id="vText">—</span>
           </div>
-          <div class="prog">
+          <div class="hero-action"><button type="button" data-goto="setup" class="hero-cta">내 자금 조건 수정 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" data-goto="schedule" class="hero-secondary">납부 일정 보기 <span aria-hidden="true">↗</span></button></div><div class="prog">
             <div class="prog-lab"><span>전체 기간 조달 계획 / 필요 현금</span><b class="num" id="progPct">—</b></div>
             <div class="bar"><i id="progBar" style="width:0%"></i></div>
             <div class="prog-foot" id="progFoot">—</div>
@@ -773,13 +815,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
       </section>
 
       <!-- KPI (B안) -->
-      <div class="kpis">
+      <div class="section-head"><div><span class="eyebrow">01 · OVERVIEW</span><h2>핵심 자금 현황</h2></div><span class="section-note">입력 조건에 따른 예상 금액</span></div><div class="kpis">
         <div class="kpi k-navy" id="cardA">
-          <div class="kpi-top"><span class="icwrap"><svg class="ic"><use href="#i-won"/></svg></span>계약금 · 2027.03</div>
+          <div class="kpi-top"><span class="icwrap"><svg class="ic"><use href="#i-won"/></svg></span>계약금 필요액 · 2027.03</div>
           <div><div class="kpi-big num" id="aAmt">—</div><div class="kpi-foot" id="aVerdict">—</div></div>
         </div>
         <div class="kpi k-indigo" id="cardB">
-          <div class="kpi-top"><span class="icwrap"><svg class="ic"><use href="#i-home"/></svg></span>입주 때 현금 · 2030.06</div>
+          <div class="kpi-top"><span class="icwrap"><svg class="ic"><use href="#i-home"/></svg></span>입주 필요 현금 · 2030.06</div>
           <div><div class="kpi-big num" id="bAmt">—</div><div class="kpi-foot" id="bVerdict">—</div></div>
         </div>
         <div class="kpi k-bad" id="cardVerdict">
@@ -787,24 +829,32 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
           <div><div class="kpi-big" id="cVerdict">—</div><div class="kpi-foot" id="cSub">—</div></div>
         </div>
         <div class="kpi k-steel" id="cardPay">
-          <div class="kpi-top"><span class="icwrap"><svg class="ic"><use href="#i-bank"/></svg></span>월 상환액</div>
+          <div class="kpi-top"><span class="icwrap"><svg class="ic"><use href="#i-bank"/></svg></span>입주 후 월 상환액</div>
           <div><div class="kpi-big num" id="payAmt">—</div><div class="kpi-foot" id="paySub">—</div></div>
         </div>
       </div>
 
-      <!-- 벤토 -->
-      <div class="bento">
-        <div class="card span8">
+      <div class="bento home-grid">
+        <div class="section-head span12"><div><span class="eyebrow">02 · ACTION PLAN</span><h2>지금 해결해야 할 일</h2></div><span class="section-note">먼저 확인할 위험과 다음 행동</span></div>
+        <div class="card span7 action-card">
+          <h2><span class="dot" style="background:#5269DF"></span>지금 할 일</h2>
+          <div class="actions" id="needMore"></div>
+        </div>
+        <div class="card span5 risk-card">
+          <h2><span class="dot" style="background:#E66B72"></span>확인 필요<span class="cap" id="warnCap">—</span></h2>
+          <div class="warnlist" id="warns"></div>
+        </div>
+        <div class="section-head span12"><div><span class="eyebrow">03 · CASH FLOW</span><h2>입주까지 자금 흐름</h2></div><span class="section-note">계약부터 잔금까지</span></div>
+        <div class="card span8 flow-card">
           <h2><span class="dot"></span>월별 현금흐름<span class="cap" id="flowCap">2026.12 ~ 2030.06 · 43개월</span>
             <button class="more" type="button" data-goto="detail">43개월 상세표 →</button></h2>
-          <div class="chartbox" id="chartBox"><svg id="flowSvg" viewBox="0 0 760 220" preserveAspectRatio="none" role="img" aria-label="월별 잔고 추이"></svg>
+          <div class="chartbox" id="chartBox"><svg id="flowSvg" viewBox="0 0 760 220" preserveAspectRatio="none" role="img" aria-label="월말 잔고와 월중 최저 잔고 추이"></svg>
             <div class="xaxis" id="flowAxis"></div>
           </div>
-          <div class="legend"><span><i class="ln" style="background:#5269DF"></i>납부 직후 잔고</span><span><i class="ln" style="background:#EAA343"></i>최저 잔고</span><span><i class="ln" style="background:#E66B72"></i>0원 아래</span></div>
+          <div class="legend"><span><i class="ln" style="background:#5269DF"></i>월말 잔고</span><span><i class="ln" style="background:#EAA343"></i>월중 최저 잔고</span><span><i class="ln" style="background:#E66B72"></i>0원 아래</span></div>
           <div class="chips" id="flowChips"></div>
         </div>
-
-        <div class="card span4">
+        <div class="card span4 fund-card">
           <h2><span class="dot" style="background:#16A58A"></span>자기자금 vs 대출</h2>
           <p class="lead" id="donutCap">총 조달 기준</p>
           <div class="donut-row">
@@ -820,8 +870,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
           </div>
           <div class="mini" id="debtMini"></div>
         </div>
-
-        <div class="card span5">
+        <div class="card span12 timeline-card">
+          <h2><span class="dot" style="background:#16A58A"></span>4단계 자금 타임라인<span class="cap">계약금 → 중도금 → 잔금 → 상환</span></h2>
+          <div class="tl" id="tl"></div>
+        </div>
+        <div class="card span5 calendar-card">
           <h2><span class="dot" style="background:#EAA343"></span>납부 캘린더</h2>
           <p class="lead">색이 진할수록 그 달에 나가는 돈이 큽니다</p>
           <div class="heat" id="heat"></div>
@@ -833,8 +886,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
           </div>
           <div class="mini" id="yearPay" style="margin-top:10px"></div>
         </div>
-
-        <div class="card span7">
+        <div class="card span7 types-card">
           <h2><span class="dot"></span>주택형별 자금 부담<span class="cap">막대 = 필요 현금 + 대출 · 오른쪽 = 최저 잔고</span></h2>
           <div class="stack" id="typeStack"></div>
           <div class="heatlegend" style="margin-top:8px">
@@ -845,22 +897,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
             <span style="margin-left:auto;color:var(--ink3)">막대를 누르면 그 주택형으로 전환됩니다</span>
           </div>
         </div>
-
-        <div class="card span12">
-          <h2><span class="dot" style="background:#16A58A"></span>4단계 자금 타임라인<span class="cap">계약금 → 중도금 → 잔금 → 상환</span></h2>
-          <div class="tl" id="tl"></div>
-        </div>
-
-        <div class="card span7">
-          <h2><span class="dot" style="background:#E66B72"></span>확인 필요<span class="cap" id="warnCap">—</span></h2>
-          <div class="warnlist" id="warns"></div>
-        </div>
-        <div class="card span5">
-          <h2><span class="dot" style="background:#5269DF"></span>지금 할 일</h2>
-          <div class="actions" id="needMore"></div>
-        </div>
-
-        <div class="card span8">
+        <div class="section-head span12"><div><span class="eyebrow">04 · RISK & REPAYMENT</span><h2>입주 후 부담과 위험</h2></div><span class="section-note">대출 조건 변화에 대비</span></div>
+        <div class="card span8 repay-card">
           <h2><span class="dot" style="background:#5269DF"></span>입주 후 월 저축 여력 배분<span class="cap">연 단위 · 원금·이자·남는 여력</span></h2>
           <p class="lead" id="allocCap">—</p><p class="hint">입주 전 저축액이 입주 후에도 유지된다는 단순 가정입니다. 소득·생활비·기존 주거비 변동은 미반영입니다.</p>
           <div class="alloc" id="alloc"></div>
@@ -871,16 +909,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
             <i style="background:#EAA343;margin-left:8px;width:3px"></i>월 저축 여력
           </div>
         </div>
-
-        <div class="card span12">
-          <h2>대출·저축 위험 테스트 <span class="cap">현재 입력값 기준</span></h2>
-          <p class="lead">기금 미승계, 중도금 미승인, 금리 상승 등의 영향을 비교합니다. 조건은 가정이며 대출 승인을 의미하지 않습니다.</p>
-          <div class="mini" id="stressRows"></div>
-        </div>
-        <div class="card span4">
+        <div class="card span4 debt-card">
           <h2><span class="dot"></span>대출 구조 요약</h2>
           <div class="mini" id="debtMini2"></div>
           <p class="hint" id="debtNote">—</p>
+        </div>
+        <div class="card span12 stress-card">
+          <h2>대출·저축 위험 테스트 <span class="cap">현재 입력값 기준</span></h2>
+          <p class="lead">기금 미승계, 중도금 미승인, 금리 상승 등의 영향을 비교합니다. 조건은 가정이며 대출 승인을 의미하지 않습니다.</p>
+          <div class="stress-grid" id="stressRows"></div>
         </div>
       </div>
     </section>
@@ -1698,11 +1735,11 @@ function renderKpis(out){
   $('aAmt').innerHTML = plain(c.contract) + '<small>만원</small>';
   if (aBal >= 0){
     $('aVerdict').textContent = '여유 ' + fmt(aBal) + '원 · 통과';
-    $('aVerdict').style.color = '#9DF0DE';
+    $('aVerdict').className = 'kpi-foot pos';
   } else {
     var mTo = E.monthIndex('2027-03') - E.monthIndex(E.MONTHS[0]) + 1;
     $('aVerdict').textContent = '부족 ' + fmt(-aBal) + '원 · 월 ' + plain(-aBal / mTo) + '만씩 더 필요';
-    $('aVerdict').style.color = '#FFC9CD';
+    $('aVerdict').className = 'kpi-foot neg';
   }
   $('aVerdict').setAttribute('title', '필요 ' + won(c.contract) + ' · 그때 잔고 ' + won(aBal));
 
@@ -1712,14 +1749,14 @@ function renderKpis(out){
   $('bAmt').innerHTML = plain(c.moveInAll) + '<small>만원</small>';
   if (bBal >= 0){
     $('bVerdict').textContent = '여유 ' + fmt(bBal) + '원 · 통과';
-    $('bVerdict').style.color = '#C9D6EE';
+    $('bVerdict').className = 'kpi-foot pos';
   } else {
     $('bVerdict').textContent = '부족 ' + fmt(-bBal) + '원 · 미달';
-    $('bVerdict').style.color = '#FFC9CD';
+    $('bVerdict').className = 'kpi-foot neg';
   }
   if (v.status === 'short' && bBal >= 0){
     $('bVerdict').textContent = '여유 ' + fmt(bBal) + '원 · 기간 중 부족';
-    $('bVerdict').style.color = '#FBE4BE';
+    $('bVerdict').className = 'kpi-foot warnc';
   }
   $('bVerdict').setAttribute('title', '입주 때 필요 ' + won(c.moveInAll) + ' · 그때 잔고 ' + won(bBal));
 
@@ -1777,62 +1814,33 @@ function renderFlow(res){
   var svg = $('flowSvg');
   if (!svg) return;
   var rows = res.rows, n = rows.length;
-  var W = 760, H = 220, pt = 14, pb = 18;
-  var vals = rows.map(function(r){ return r.balEnd; });
-  var maxV = Math.max.apply(null, vals.concat([0]));
-  var minV = Math.min.apply(null, vals.concat([0]));
-  if (maxV - minV < 1) maxV = minV + 1;
-  var span = maxV - minV;
-  var x = function(i){ return n > 1 ? i / (n - 1) * W : 0; };
-  var y = function(v){ return pt + (1 - (v - minV) / span) * (H - pt - pb); };
-
-  var line = '', area = '', i;
-  for (i = 0; i < n; i++){
-    var px = x(i).toFixed(1), py = y(rows[i].balEnd).toFixed(1);
-    line += (i === 0 ? 'M' : 'L') + px + ' ' + py + ' ';
-  }
-  area = line + 'L' + W + ' ' + (H - pb) + ' L0 ' + (H - pb) + ' Z';
-
-  var dots = '';
-  for (i = 0; i < n; i++){
-    if (rows[i].balEnd < 0){
-      dots += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(rows[i].balEnd).toFixed(1) + '" r="3.4" fill="#E66B72" vector-effect="non-scaling-stroke"/>';
-    }
-  }
-
-  var minIdx = 0;
-  for (i = 0; i < n; i++){ if (rows[i].balEnd === Math.min.apply(null, vals)) { minIdx = i; break; } }
-  var mEv = res.minEvent;
-  if (mEv){
-    for (i = 0; i < n; i++){ if (rows[i].key === mEv.ym) { minIdx = i; break; } }
-  } else {
-    minIdx = -1;
-  }
-
-  var zeroY = y(0);
-  var midY = y(minV + span * 0.5);
-
-  svg.innerHTML =
-    '<defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="#5269DF" stop-opacity=".26"/>' +
-      '<stop offset="72%" stop-color="#5269DF" stop-opacity=".05"/>' +
-      '<stop offset="100%" stop-color="#5269DF" stop-opacity="0"/>' +
-    '</linearGradient></defs>' +
-    '<line x1="0" y1="' + midY.toFixed(1) + '" x2="' + W + '" y2="' + midY.toFixed(1) + '" stroke="#F0F3F8" stroke-width="1" vector-effect="non-scaling-stroke"/>' +
-    '<path d="' + area + '" fill="url(#fg)"/>' +
-    '<line x1="0" y1="' + zeroY.toFixed(1) + '" x2="' + W + '" y2="' + zeroY.toFixed(1) + '" stroke="#B7C2D2" stroke-width="1" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>' +
-    '<path d="' + line + '" fill="none" stroke="#5269DF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' +
-    (minIdx >= 0
-      ? '<line x1="' + x(minIdx).toFixed(1) + '" y1="' + pt + '" x2="' + x(minIdx).toFixed(1) + '" y2="' + (H - pb) + '" stroke="#EAA343" stroke-width="1.2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
-        '<circle cx="' + x(minIdx).toFixed(1) + '" cy="' + y(rows[minIdx].balEnd).toFixed(1) + '" r="4.4" fill="#fff" stroke="#EAA343" stroke-width="2.6" vector-effect="non-scaling-stroke"/>'
-      : '') +
-    dots;
-
-  var marks = [0, 12, 24, 36, n - 1];
-  $('flowAxis').innerHTML = axisHTML(marks.map(function(idx){
-    return { label: rows[idx].key.replace('-', '.'), pct: idx / (n - 1) * 100 };
-  }));
-
+  var measured = $('chartBox').clientWidth;
+  var W = Math.max(260,Math.min(1100,measured || (window.innerWidth < 960 ? window.innerWidth - 64 : 640)));
+  var H = W < 480 ? 224 : 260, left = 58, right = 12, pt = 18, pb = 34;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  var vals = rows.map(function(r){return r.balEnd;});
+  var lows = rows.map(function(r){return r.balMin;});
+  var maxV = Math.max.apply(null, vals.concat(lows,[0]));
+  var minV = Math.min.apply(null, vals.concat(lows,[0]));
+  if(maxV-minV<1)maxV=minV+1;
+  var x=function(i){return left+i/Math.max(1,n-1)*(W-left-right);};
+  var y=function(v){return pt+(1-(v-minV)/(maxV-minV))*(H-pt-pb);};
+  function path(arr){return arr.map(function(v,i){return (i===0?'M':'L')+x(i).toFixed(2)+' '+y(v).toFixed(2);}).join(' ');}
+  function label(v){return (v<0?'-':'')+fmtShort(v);}
+  var zeroY=y(0), line=path(vals), lowLine=path(lows);
+  var area=line+' L'+x(n-1)+' '+zeroY+' L'+x(0)+' '+zeroY+' Z';
+  var ticks=[minV,minV+(maxV-minV)/2,maxV,0].sort(function(a,b){return a-b;}).filter(function(v,i,a){return v===0||Math.abs(v)/(maxV-minV)>.09&&(i===0||Math.abs(v-a[i-1])/(maxV-minV)>.09);});
+  var grid=ticks.map(function(v){var yy=y(v);return '<line x1="'+left+'" x2="'+(W-right)+'" y1="'+yy+'" y2="'+yy+'" stroke="'+(v===0?'#9AA8BC':'#E4E9F1')+'" stroke-dasharray="'+(v===0?'5 4':'2 4')+'"/><text x="'+(left-7)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#53637B">'+esc(label(v))+'</text>';}).join('');
+  var mEv=res.minEvent;
+  var markers=rows.map(function(r,i){return r.balMin<0?'<circle cx="'+x(i)+'" cy="'+y(r.balMin)+'" r="3.5" fill="#B83A43"><title>'+esc(r.key+' 최저 '+won(r.balMin))+'</title></circle>':'';}).join('');
+  var marks=W<480?[0,12,24,n-1]:[0,12,24,36,n-1];
+  var dates=marks.map(function(i,j){return '<text x="'+x(i)+'" y="'+(H-7)+'" text-anchor="'+(j===0?'start':j===marks.length-1?'end':'middle')+'" font-size="11" fill="#53637B">'+esc(rows[i].key.replace('-','.'))+'</text>';}).join('');
+  svg.innerHTML='<defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5269DF" stop-opacity=".18"/><stop offset="100%" stop-color="#5269DF" stop-opacity=".03"/></linearGradient></defs>'
+    +grid+'<path d="'+area+'" fill="url(#fg)"/><path d="'+lowLine+'" fill="none" stroke="#A56A20" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round"/><path d="'+line+'" fill="none" stroke="#435ACD" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
+    +markers+dates;
+  $('flowAxis').innerHTML='';
+  $('flowAxis').style.display='none';
   $('flowCap').textContent = rows[0].key.replace('-', '.') + ' ~ ' + rows[n - 1].key.replace('-', '.') + ' · ' + n + '개월';
   $('flowChips').innerHTML =
     '<span class="chip warn">최저 ' + fmt(res.minBal) + '원' + (mEv ? ' (' + dateLabel(mEv.ym, mEv.day) + ')' : '') + '</span>' +
@@ -2089,7 +2097,7 @@ function renderStress(out){
     var p = Object.assign({},S,x[1]);
     var c = E.compute(p), res = E.plan(p,c);
     var gap = Math.max(0,-res.minBal), base = Math.max(0,-out.res.minBal);
-    return '<div><span>'+esc(x[0])+'</span><b class="'+(gap>0?'neg':'pos')+'">'+(gap>0?'부족 '+won(gap):'부족 없음')+' · 변화 '+signed(gap-base)+'만 · 월 상환 '+won(c.pay.first)+'</b></div>';
+    return '<article class="stress-item'+(gap>base?' danger':'')+'"><span class="stress-name">'+esc(x[0])+'</span><strong class="'+(gap>0?'neg':'pos')+'">'+(gap>0?won(gap):'부족 없음')+'</strong><span class="stress-caption">'+(gap>0?'최대 부족액':'기간 중 현금 부족 없음')+'</span><div class="stress-meta"><span>부족액 변화 <b class="'+(gap>base?'neg':'')+'">'+signed(gap-base)+'만</b></span><span>월 상환 <b>'+won(c.pay.first)+'</b></span></div></article>';
   }).join('');
 }
 
