@@ -2216,16 +2216,16 @@ function scenSet(){
   function mk(key, label, dm, dr, limit){
     var p = {};
     for (var k in S) p[k] = S[k];
-    p.monthly = E.clamp(base + dm, 0, 1000);
+    p.monthly = E.clamp(base + dm, 0, E.MAX_MONTHLY);
     p.rate = E.clamp(rate + dr, 0, 8);
     if (limit) p.limit = limit;
     var o = E.run(p);
     return { key: key, label: label, p: p, out: o };
   }
   return [
-    mk('낙관', '낙관 · 월 ' + plain(E.clamp(base + 100, 0, 1000)) + ' · ' + E.clamp(rate - 0.5, 0, 8).toFixed(1) + '%', 100, -0.5, null),
+    mk('낙관', '낙관 · 월 ' + plain(E.clamp(base + 100, 0, E.MAX_MONTHLY)) + ' · ' + E.clamp(rate - 0.5, 0, 8).toFixed(1) + '%', 100, -0.5, null),
     mk('기본', '기본 · 지금 설정', 0, 0, null),
-    mk('보수', '보수 · 월 ' + plain(E.clamp(base - 50, 0, 1000)) + ' · ' + E.clamp(rate + 1, 0, 8).toFixed(1) + '% · 한도 3억', -50, 1, '30000')
+    mk('보수', '보수 · 월 ' + plain(E.clamp(base - 50, 0, E.MAX_MONTHLY)) + ' · ' + E.clamp(rate + 1, 0, 8).toFixed(1) + '% · 한도 3억', -50, 1, '30000')
   ];
 }
 
@@ -2550,7 +2550,7 @@ document.addEventListener('click', function(e){
 
   var apM = up('[data-apply-monthly]');
   if (apM){
-    S.monthly = E.clamp(E.num(apM.getAttribute('data-apply-monthly')), 0, 1000);
+    S.monthly = E.clamp(E.num(apM.getAttribute('data-apply-monthly')), 0, E.MAX_MONTHLY);
     save(); syncInputs(); render();
     toast('월 저축을 ' + plain(S.monthly) + '만 원으로 바꿨습니다');
     return;
