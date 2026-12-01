@@ -645,6 +645,18 @@ noscript{display:block;padding:14px;background:#FFF3CD;color:#6B4A00;font-size:1
   #flowAxis span:nth-child(2),#flowAxis span:nth-child(4){display:none}
 }
 @media (min-width:960px){ .only-mobile{display:none} }
+/* V3: 금융 정보 위계 및 모바일 접근성 */
+.card>h2{font-size:16px}.card .lead,.hint{font-size:13px;line-height:1.65}
+.kpi{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--sh)}
+.kpi:after{display:none}.kpi-top{color:var(--ink2);font-size:13px;opacity:1}
+.kpi-top .icwrap{background:#EEF1FE;color:var(--indigo-600)}
+.kpi-big{font-size:27px}.kpi-foot{font-size:13px;opacity:1;color:var(--ink3)!important}
+.kpi.k-bad{border-left:4px solid var(--bad)}.kpi.k-bad .kpi-big{color:var(--bad)}
+.kpi.k-warn{border-left:4px solid var(--warn)}.kpi.k-warn .kpi-big{color:var(--warn)}
+.kpi.k-ok{border-left:4px solid var(--ok)}.kpi.k-ok .kpi-big{color:var(--ok)}
+#stressRows div{align-items:flex-start;gap:12px;padding:12px 0}#stressRows b{white-space:normal;text-align:right}
+button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:3px solid #5269DF;outline-offset:3px}
+@media(max-width:959.98px){.card>h2{font-size:16px}.kpi-top{font-size:12px}.kpi-big{font-size:21px}.kpi-foot{font-size:12px}.dtable th,.dtable td,.stbl th,.stbl td{font-size:12px}.heat .cell{font-size:10px}.xaxis span,.legend,.heatlegend{font-size:12px}.mobar .mm span{font-size:11px}.mobar .tt span{font-size:12px}#stressRows div{flex-direction:column;gap:4px}#stressRows b{text-align:left}.hero-when{font-size:13px}}
 </style>
 </head>
 <body data-tab="home">
@@ -738,7 +750,7 @@ noscript{display:block;padding:14px;background:#FFF3CD;color:#6B4A00;font-size:1
             <span id="vText">—</span>
           </div>
           <div class="prog">
-            <div class="prog-lab"><span>자금 마련 달성률</span><b class="num" id="progPct">—</b></div>
+            <div class="prog-lab"><span>전체 기간 조달 계획 / 필요 현금</span><b class="num" id="progPct">—</b></div>
             <div class="bar"><i id="progBar" style="width:0%"></i></div>
             <div class="prog-foot" id="progFoot">—</div>
           </div>
@@ -850,16 +862,21 @@ noscript{display:block;padding:14px;background:#FFF3CD;color:#6B4A00;font-size:1
 
         <div class="card span8">
           <h2><span class="dot" style="background:#5269DF"></span>입주 후 월 저축 여력 배분<span class="cap">연 단위 · 원금·이자·남는 여력</span></h2>
-          <p class="lead" id="allocCap">—</p>
+          <p class="lead" id="allocCap">—</p><p class="hint">입주 전 저축액이 입주 후에도 유지된다는 단순 가정입니다. 소득·생활비·기존 주거비 변동은 미반영입니다.</p>
           <div class="alloc" id="alloc"></div>
           <div class="heatlegend" style="margin-top:10px">
             <i style="background:#172B4D"></i>원금
             <i style="background:#5269DF;margin-left:8px"></i>이자
             <i style="background:#C9D3F6;margin-left:8px"></i>남는 여력
-            <i style="background:#EAA343;margin-left:8px;width:3px"></i>월 저축 어력
+            <i style="background:#EAA343;margin-left:8px;width:3px"></i>월 저축 여력
           </div>
         </div>
 
+        <div class="card span12">
+          <h2>대출·저축 위험 테스트 <span class="cap">현재 입력값 기준</span></h2>
+          <p class="lead">기금 미승계, 중도금 미승인, 금리 상승 등의 영향을 비교합니다. 조건은 가정이며 대출 승인을 의미하지 않습니다.</p>
+          <div class="mini" id="stressRows"></div>
+        </div>
         <div class="card span4">
           <h2><span class="dot"></span>대출 구조 요약</h2>
           <div class="mini" id="debtMini2"></div>
@@ -977,9 +994,9 @@ noscript{display:block;padding:14px;background:#FFF3CD;color:#6B4A00;font-size:1
             <div class="field">
               <label class="chk" for="firstHome">
                 <input type="checkbox" id="firstHome">
-                <span>생애최초 취득세 감면 적용 (최대 200만 원)</span>
+                <span>생애최초 취득세 감면 적용 가정 (최대 200만 원)</span>
               </label>
-              <p class="hint">본인·배우자 모두 주택을 소유한 적이 없고 요건을 갖춘 경우. 실제 감면 가능 여부·잔여 한도는 취득세 신고 시 지자체에서 확인하세요.</p>
+              <p class="hint">2030년 적용 여부 미확정. 감면을 제외한 기본값으로 먼저 검토하세요. 본인·배우자 모두 주택을 소유한 적이 없고 요건을 갖춘 경우. 실제 감면 가능 여부·잔여 한도는 취득세 신고 시 지자체에서 확인하세요.</p>
             </div>
             <div class="priceBox" id="taxBox">
               <div class="rows" id="taxRows"></div>
@@ -1000,9 +1017,9 @@ noscript{display:block;padding:14px;background:#FFF3CD;color:#6B4A00;font-size:1
               <button type="button" data-val="80">LTV 80%</button>
             </div>
             <div class="seg" data-seg="limit">
-              <button type="button" data-val="40000">한도 4억</button>
-              <button type="button" data-val="30000">한도 3억</button>
-              <button type="button" data-val="none">한도 없음</button>
+              <button type="button" data-val="40000">총한도 4억</button>
+              <button type="button" data-val="30000">총한도 3억</button>
+              <button type="button" data-val="none">별도 총한도 없음</button>
             </div>
             <div class="seg" data-seg="term">
               <button type="button" data-val="20">20년</button>
@@ -1016,7 +1033,7 @@ noscript{display:block;padding:14px;background:#FFF3CD;color:#6B4A00;font-size:1
             <div id="loanFields"></div>
             <div class="kv" id="loanKv"></div>
             <div class="info blue">
-              <b>대출 계산 방식</b> — LTV는 <b>분양가</b> 기준이고, 중도금 집단대출과 잔금대출을 합친 <b>은행 대출</b>에 적용합니다. 입주 때 잔금대출은 ‘중도금 대환 + 잔금’을 함께 떠안되 LTV 한도까지만 실행되고, 남는 금액은 현금으로 준비해야 합니다. 주택도시기금 융자는 정책자금으로 따로 계산하며 <b>병용·승계 가능 여부는 확인이 필요</b>합니다. 확장비는 대출 대상이 아니어서 전액 자기자금입니다.
+              <b>대출 계산 방식</b> — 보수적 시뮬레이션: 분양가 기준 LTV와 입력 총한도 중 작은 값을 <b>기금 융자·중도금 대환·신규 잔금대출을 합친 입주 후 부채</b>에 적용합니다. 초과한 중도금은 입주 시 현금 상환합니다. 실제 한도 및 기금 융자 병용·승계는 은행 확인이 필요합니다. 확장비는 대출 대상이 아니어서 전액 자기자금입니다.
             </div>
           </div>
         </section>
@@ -1178,7 +1195,7 @@ noscript{display:block;padding:14px;background:#FFF3CD;color:#6B4A00;font-size:1
                 <li><b>납부 일정</b> — 계약 2027.03.09~03.12(전자계약 3.09~3.10), 중도금 4회 각 15%(2028.02.25 / 2028.09.25 / 2029.02.25 / 2029.09.25), 잔금 30% 중 주택도시기금 융자 9,000만 원을 제외한 나머지를 입주(2030.06) 시. 6회 분할은 공고에 없는 임의 가정입니다.</li>
                 <li><b>주택도시기금 융자</b> — 공고 5~6쪽 ‘융자금(주택도시기금)’란에 <b>전 타입 9,000만 원</b>으로 기재되어 있습니다. 기금 규정에 따라 당초 대출조건 범위 내 대환은 가능하나 분할 상환·대환은 불가하다고 안내되어 있습니다.</li>
                 <li><b>취득세</b> — 지방세법 제11조 제1항 제8호 표준세율(6억 이하 1%, 6억 초과~9억 이하 1%+(취득가액−6억)/3억×2%, 9억 초과 3%)을 분양가+확장비에 적용하고, 지방교육세는 취득세액의 10%로 계산했습니다. 생애최초 감면은 취득세액에서 최대 200만 원을 공제하며, 지방교육세는 감면 전 취득세액 기준입니다(감면 범위는 관할 지자체 확인 필요). 2026년 현행 기준 추정치로 2030년 입주 시점 세율은 달라질 수 있습니다.</li>
-                <li><b>대출</b> — 중도금 집단대출은 분양가의 60% 범위에서 입력 비율만큼, 잔금대출은 LTV 한도 안에서 ‘중도금 대환+잔금’까지로 계산합니다. 다만 공고 1쪽은 중도금 집단대출을 <b>협약 추진 계획</b> 단계로만 안내하며, 기금 융자 병용·승계, 실제 DSR·한도 심사는 확인이 필요한 가정입니다.</li>
+                <li><b>대출</b> — 중도금 집단대출은 분양가의 60% 범위에서 입력 비율만큼, 입주 후 총부채는 기금 포함 LTV 및 입력 총한도 이내로 계산하는 보수적 가정입니다. 다만 공고 1쪽은 중도금 집단대출을 <b>협약 추진 계획</b> 단계로만 안내하며, 기금 융자 병용·승계, 실제 DSR·한도 심사는 확인이 필요한 가정입니다.</li>
                 <li><b>평균가</b> — 타입별 ‘평균분양가격’은 LH 공고 표기값입니다. 층별 공급금액의 단순·가중 평균 여부는 공고에 명시되어 있지 않아 그대로 인용했습니다.</li>
                 <li><b>미반영</b> — 선택품목(시스템에어컨 등 유상옵션), 관리비예치금, 기존 주거비, 금리 변동, 중도금 대출의 실제 금리·한도, DSR 심사, 입주 지연·보증금 반환 지연.</li>
                 <li><b>이 앱은 참고용 계산기</b>입니다. 계약·대출·세금 판단은 공고문 원문과 LH 분양사무실(031-8077-7989), 은행·세무 상담으로 확정하세요.</li>
@@ -1297,7 +1314,7 @@ var TIPS = {
   bonus: '매년 12월 급여일에 1회 반영합니다. 2030년 상반기분은 위 체크박스로 켜고 끕니다.',
   fees: '취득세·지방교육세와 별도로 드는 등기·법무사·인지세 등입니다.',
   reserve: '입주할 때 인테리어·가전·이사에 쓸 돈입니다.',
-  midLoanPct: '분양가의 60%가 중도금입니다. 그중 이 비율만큼 집단대출로 돌리고, 나머지는 현금으로 냅니다.',
+  midLoanPct: '분양가의 60%가 중도금입니다. 전체 분양가의 입력 비율만큼 집단대출로 돌리고, 나머지는 현금으로 냅니다.',
   midRate: '이자후불제입니다. 회차 실행일부터 입주일(2030.06)까지 단리로 계산해 입주 때 한꺼번에 냅니다.',
   rate: '입주 후 잔금대출 상환 금리입니다. 중도금 대환분도 같은 금리로 계산합니다.',
   fundLoan: '공고상 전 타입 9,000만 원입니다. 잔금 30%를 넘지 않게 적용하며, 병행·승계 여부는 확인이 필요합니다.'
@@ -1489,7 +1506,7 @@ function riskItems(out){
   }
   if (c.debtRatio > 0){
     list.push({ lv: 'mid', t: '총 대출이 분양가의 ' + c.debtRatio.toFixed(1) + '%',
-      b: 'LTV ' + c.ltvPct + '% 심사에 기금 융자가 포함되는지, DSR을 통과하는지는 은행 심사에서 확인하세요.' });
+      b: '기금 포함 총한도를 적용한 보수적 추정입니다. 실제 LTV·DSR·병용 조건은 은행 심사에서 확인하세요.' });
   }
   if (v.status === 'cond' && list.length === 0){
     list.push({ lv: 'mid', t: '조건부 충족', b: '대출·추가 조달이 계획대로 실행된다는 가정입니다.' });
@@ -1523,6 +1540,7 @@ function render(opt){
   renderActions(out);
   renderAlloc(out);
   renderDebt(out);
+  renderStress(out);
   renderNext(out);
 
   if (!light){
@@ -1563,8 +1581,8 @@ function renderHero(out){
 
   var minEv = res.minEvent;
   var isContract = minEv && minEv.kind === 'contract';
-  $('heroLab').textContent = isContract ? '계약금 내고 남는 돈' : (res.minBal < 0 ? '기간 중 가장 빠듯한 잔고' : '기간 중 가장 빠듯할 때 남는 돈');
-  $('heroMin').textContent = (res.minBal < 0 ? '-' : '') + plain(Math.abs(res.minBal));
+  $('heroLab').textContent = res.minBal < 0 ? '기간 중 최대 자금 부족액' : (isContract ? '계약금 내고 남는 돈' : '기간 중 가장 빠듯할 때 남는 돈');
+  $('heroMin').textContent = plain(Math.abs(res.minBal));
   $('heroWhen').textContent = minEv
     ? dateLabel(minEv.ym, minEv.day) + ' · ' + minEv.label + ' 납부 직후' + (isContract ? ' (계약금 ' + won(c.contract) + ')' : '')
     : '지금 보유 현금 ' + won(E.num(S.cash)) + '이 기간 중 최저입니다 — 납부해도 이보다 줄지 않습니다';
@@ -1599,7 +1617,7 @@ function renderHero(out){
   $('hsMidN').textContent = String(c.rounds);
   $('hsMid').textContent = Math.round(c.midCash * c.rounds + c.midLoan).toLocaleString('ko-KR') + '만';
   $('hsBal').textContent = Math.round(c.total * 0.3).toLocaleString('ko-KR') + '만';
-  $('hsFoot').textContent = '잔금은 기금 ' + plain(c.fundLoan) + '만 · 잔금대출 ' + plain(c.balLoan) + '만 · 현금 ' + plain(c.moveInPay) + '만으로 나눠 냅니다.';
+  $('hsFoot').textContent = '잔금은 기금 ' + plain(c.fundLoan) + '만 · 잔금대출 ' + plain(c.balLoan) + '만 · 현금 ' + plain(c.moveInPay) + '만(중도금 현금 상환 포함)으로 계산합니다.';
 
   var mbv = $('mbVerdict'), mbm = $('mbMin');
   $('mbType').textContent = S.type + ' ' + c.t.area.toFixed(2) + '㎡';
@@ -1622,10 +1640,10 @@ function renderSetup(out){
   var badge = $('loanBadge');
   if (c.price <= 60000){
     badge.className = 'badge ok';
-    badge.innerHTML = icon('check') + '<span>6억 이하 — 청년 주택드림 대출 대상(가격 요건 충족)</span>';
+    badge.innerHTML = icon('check') + '<span>6억 이하 — 분양가 기준 1차 확인 (대출 자격 미확정)</span>';
   } else {
     badge.className = 'badge bad';
-    badge.innerHTML = icon('alert') + '<span>6억 초과 — 청년 주택드림 대상 아님 (일반 주택담보·보금자리론 검토)</span>';
+    badge.innerHTML = icon('alert') + '<span>6억 초과 — 정책대출별 가격 기준 및 자격 별도 확인</span>';
   }
   $('expNote').textContent = (c.price <= 60000 && c.total > 60000)
     ? '확장비를 더하면 총액이 6억을 넘습니다. 대출·세금 심사 기준이 달라질 수 있으니 확인하세요.'
@@ -1657,9 +1675,12 @@ function renderSetup(out){
     lk.appendChild(d);
   }
   lrow('LTV 한도 (분양가 × ' + c.ltvPct + '%)', won(c.ltvCap));
-  lrow('중도금 집단대출 (' + E.num(S.midLoanPct) + '%)', won(c.midLoan));
+  lrow('중도금 집단대출 실행액 (' + E.num(S.midLoanPct) + '%)', won(c.midLoan));
+  lrow('입주 후 총대출 상한 (가정)', won(c.totalCap));
+  lrow('중도금 대환 후 잔존 원금', won(c.refinancedMid));
+  lrow('입주 시 중도금 현금 상환', won(c.refinanceShort));
   lrow('주택도시기금 융자', won(c.fundLoan) + (c.fundCapped ? ' (요청 ' + plain(c.fundRequested) + '만)' : ''));
-  lrow('입주 잔금대출', won(c.balLoan) + (S.limit === 'none' ? '' : ' (한도 ' + fmt(E.num(S.limit)) + '원)'));
+  lrow('입주 잔금대출', won(c.balLoan) + (S.limit === 'none' ? '' : ' (총한도 ' + fmt(E.num(S.limit)) + '원)'));
   lrow('공고상 잔금 (30% − 기금 차감)', won(c.price * 0.3 - c.fundLoan));
   lrow('입주 때 현금 (잔금+확장비30%)', won(c.moveInPay));
   lrow('총 대출', won(c.debt) + ' · 분양가의 ' + c.debtRatio.toFixed(1) + '%');
@@ -1736,7 +1757,7 @@ function renderDonut(out){
   $('donutLegend').innerHTML =
     '<div><i style="background:#172B4D"></i>자기자금<b>' + fmt(c.cashNeed) + '원</b></div>' +
     '<div><i style="background:#5269DF"></i>대출 합계<b>' + fmt(c.debt) + '원</b></div>' +
-    '<div><i style="background:#9DAEEF"></i>중도금 대출<b>' + fmt(c.midLoan) + '원</b></div>' +
+    '<div><i style="background:#9DAEEF"></i>중도금 대환<b>' + fmt(c.refinancedMid) + '원</b></div>' +
     '<div><i style="background:#C9D3F6"></i>잔금+기금<b>' + fmt(c.balLoan + c.fundLoan) + '원</b></div>';
   $('debtMini').innerHTML =
     '<div><span>분양가 대비 LTV</span><b>' + c.debtRatio.toFixed(1) + '%</b></div>' +
@@ -1889,7 +1910,7 @@ function renderTypes(){
   box.innerHTML = runs.map(function(r){
     var c = r.out.c, res = r.out.res, v = r.out.verdict;
     var cur = r.type === S.type;
-    var self = Math.max(0, c.cashNeed), mid = Math.max(0, c.midLoan), bal = Math.max(0, c.balLoan), fund = Math.max(0, c.fundLoan);
+    var self = Math.max(0, c.cashNeed), mid = Math.max(0, c.refinancedMid), bal = Math.max(0, c.balLoan), fund = Math.max(0, c.fundLoan);
     function w(v){ return maxTot > 0 ? (v / maxTot * 100).toFixed(2) : '0'; }
     return '<button type="button" class="stackrow' + (cur ? ' on' : '') + '" data-type="' + r.type + '" aria-label="' + r.type + ' 주택형으로 전환">' +
       '<span class="t">' + r.type + '<em>' + plain(c.price) + '</em></span>' +
@@ -2054,10 +2075,30 @@ function renderAlloc(out){
     : '');
 }
 
+function renderStress(out){
+  var cases = [
+    ['기금 융자 미승계', {fundLoan:0}],
+    ['중도금 집단대출 미승인', {midLoanPct:0}],
+    ['입주 후 금리 +1%p', {rate:E.num(S.rate)+1}],
+    ['중도금 금리 +1%p', {midRate:E.num(S.midRate)+1}],
+    ['월 저축 20% 감소', {monthly:E.num(S.monthly)*0.8}],
+    ['감면 미적용', {firstHome:false}],
+    ['복합 위험', {fundLoan:0,midLoanPct:0,rate:E.num(S.rate)+1,midRate:E.num(S.midRate)+1,monthly:E.num(S.monthly)*0.8,firstHome:false}]
+  ];
+  $('stressRows').innerHTML = cases.map(function(x){
+    var p = Object.assign({},S,x[1]);
+    var c = E.compute(p), res = E.plan(p,c);
+    var gap = Math.max(0,-res.minBal), base = Math.max(0,-out.res.minBal);
+    return '<div><span>'+esc(x[0])+'</span><b class="'+(gap>0?'neg':'pos')+'">'+(gap>0?'부족 '+won(gap):'부족 없음')+' · 변화 '+signed(gap-base)+'만 · 월 상환 '+won(c.pay.first)+'</b></div>';
+  }).join('');
+}
+
 function renderDebt(out){
   var c = out.c;
   $('debtMini2').innerHTML =
-    '<div><span>중도금 집단대출</span><b>' + won(c.midLoan) + '</b></div>' +
+    '<div><span>중도금 실행액</span><b>' + won(c.midLoan) + '</b></div>' +
+    '<div><span>입주 후 대환 잔액</span><b>' + won(c.refinancedMid) + '</b></div>' +
+    '<div><span>중도금 현금 상환</span><b>' + won(c.refinanceShort) + '</b></div>' +
     '<div><span>주택도시기금 융자</span><b>' + won(c.fundLoan) + '</b></div>' +
     '<div><span>입주 잔금대출</span><b>' + won(c.balLoan) + '</b></div>' +
     '<div><span>총 대출</span><b>' + won(c.debt) + ' · ' + c.debtRatio.toFixed(1) + '%</b></div>' +
@@ -2133,8 +2174,8 @@ function renderCompare(out){
     '<div><span>총 필요 현금</span><b>' + won(c.cashNeed) + '</b></div>' +
     '<div><span>최저 잔고</span><b class="' + (res.minBal < 0 ? 'neg' : 'pos') + '">' + won(res.minBal) + '</b></div>';
   $('selTypeNote').innerHTML = c.price <= 60000
-    ? '청년 주택드림 대출 <b>가격 요건(6억 이하)</b>을 충족합니다. 확장비를 더하면 총액이 6억을 넘는지 조건 설정에서 확인하세요.'
-    : '6억을 넘어 청년 주택드림 대상이 아닙니다. 일반 주택담보·보금자리론을 검토하세요.';
+    ? '분양가 6억 이하라는 1차 참고 결과입니다. 실제 대출 자격·담보평가·소득·통장·2030년 정책은 별도 확인하세요.'
+    : '분양가 6억 초과입니다. 실제 이용 가능한 대출 상품과 자격은 은행에서 확인하세요.';
 }
 
 function renderRates(out){
