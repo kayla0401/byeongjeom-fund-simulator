@@ -157,7 +157,7 @@ module.exports = function runEngineTests() {
     near(c60.fundLoan, 9000, 0.01, '공고 기금 융자 9,000만');
     ok(c60.balLoan <= c60.ltvCap - c60.midLoan + 0.01, '잔금대출은 LTV 잔여 한도 이내');
     ok(c60.balLoan <= 40000, '잔금대출은 상품 한도 이내');
-    near(c60.moveInShort, Math.max(0, c60.price * 0.3 - c60.fundLoan - c60.balLoan) + Math.max(0, c60.midLoan - c60.ltvCap), 0.01, '입주 부족분 = 잔금 부족 + 대환 초과');
+    near(c60.moveInShort, Math.max(0, c60.price * 0.3 - c60.fundLoan - c60.balLoan) + Math.max(0, c60.midLoan - c60.refinancedMid), 0.01, '입주 부족분 = 잔금 부족 + 대환 초과');
 
     const s0 = st({ midLoanPct: 0, fundLoan: 0 });
     const c0 = E.compute(s0);
@@ -188,8 +188,8 @@ module.exports = function runEngineTests() {
     const cLim = E.compute(lim);
     ok(cLim.balLoan <= 30000, '잔금대출은 3억 한도 이내');
     ok(cLim.midLoan + cLim.balLoan <= cLim.ltvCap + 1e-6, '은행 대출(중도금+잔금)은 LTV 한도 이내');
-    ok(cLim.debtRatio > cLim.ltvPct, '기금을 더한 총 대출 비율은 LTV보다 크므로 화면에 경고');
-    near(cLim.debt, cLim.midLoan + cLim.fundLoan + cLim.balLoan, 0.01, '총 대출 = 합계');
+    ok(cLim.debt <= Math.min(cLim.ltvCap, 30000) + 1e-6, '기금 포함 총대출 상한 이내');
+    near(cLim.debt, cLim.refinancedMid + cLim.fundLoan + cLim.balLoan, 0.01, '입주 후 총대출 = 대환잔액+기금+잔금');
 
     /* 기금 병용은 조건부 사유로 표시 */
     const v = E.run(st({ fundLoan: 9000 })).verdict;
@@ -287,5 +287,19 @@ module.exports = function runEngineTests() {
     eq(hh, 726, '타입별 세대수 합계 726');
   });
 
+  group('V3 회계 및 상한 회귀 테스트', () => {
+    for(const type of E.ORDER) for(const tier of ['min','avg','max']) for(const ltv of ['70','80']) for(const limit of ['30000','40000','none']) for(const fundLoan of [0,9000]) for(const midLoanPct of [0,30,60]){
+      const s=raw({type,tier,ltv,limit,fundLoan,midLoanPct}), c=E.compute(s), r=E.plan(s,c);
+      const name=[type,tier,ltv,limit,fundLoan,midLoanPct].join('/');
+      ok(c.debt<=c.totalCap+1e-6 && c.refinancedMid<=c.midLoan+1e-6 &&
+        Math.abs(c.debt-c.refinancedMid-c.fundLoan-c.balLoan)<1e-6 &&
+        Math.abs(c.cashNeed+c.debt-c.total-c.taxTotal-c.midInterest-s.fees-s.reserve)<1e-6 &&
+        r.rows.every(x=>Number.isFinite(x.balMin)) &&
+        Math.abs(r.finalBal-(s.cash+r.events.reduce((a,x)=>a+x.dir*x.amt,0)))<1e-6, name+' 회계 정합성');
+    }
+    const s=raw({cash:20000,monthly:0,bonus:0,extra:0});
+    ok(E.plan(s,E.compute(s)).rows[0].balMin>0,'양수 월 최저잔고');
+    eq(E.MAX_MONTHLY,E.SCHEMA.monthly.max,'입력과 역산 상한 일치');
+  });
   return { passed, failed, failures };
 };
