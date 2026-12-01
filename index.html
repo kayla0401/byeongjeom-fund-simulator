@@ -723,6 +723,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
 .cf-reference{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:959.98px){.cf-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cf-kpi{padding:12px}.cf-kpi strong{font-size:23px}.cf-kpi small{font-size:11px}.cf-year>summary{grid-template-columns:minmax(0,1fr) 16px;gap:10px;padding:13px}.cf-year-title{display:flex;align-items:center;gap:8px}.cf-year>summary:after{grid-column:2;grid-row:1}.cf-year-totals{grid-column:1/-1;gap:6px}.cf-year-totals .cf-metric b{font-size:13px}.cf-year-totals .cf-metric span{font-size:10.5px}.cf-month{grid-template-columns:1fr;padding:12px;gap:10px}.cf-tags{width:auto}.cf-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cf-metrics .cf-metric{background:rgba(255,255,255,.7);padding:9px;border-radius:8px;border:1px solid var(--line)}.cf-metrics .cf-metric:last-child{padding-left:9px}.cf-metric span{font-size:12px}.cf-metric b{font-size:16px}.cf-event{grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);font-size:12px;gap:5px}.cf-event>span:last-child{grid-column:2/-1;color:var(--ink3)}.cf-event>span.cf-negative:last-child{color:#B83A43!important}.cf-events>summary{min-height:44px}.cf-reference{grid-template-columns:1fr}.tabbar button{flex:1;min-width:0;font-size:10px;white-space:nowrap}.cf-toolbar button{padding:9px 10px;font-size:12px}}
 @media(max-width:360px){.cf-kpi strong{font-size:19px}.cf-kpi>span{font-size:12px}.cf-toolbar{gap:6px}.cf-toolbar button{padding:8px}.cf-year-totals .cf-metric b{font-size:12px}.cf-metrics .cf-metric{padding:7px}.cf-metric b{font-size:14px}}
+/* V4.2 — glanceable monthly cash map and payment ledger */
+.cf-glance{border:1px solid var(--line);border-radius:15px;padding:16px;background:#fff;margin:12px 0 24px}
+.cg-head,.cg-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cg-head h3,.cg-detail-head h3{font-size:17px;letter-spacing:-.035em;color:var(--ink);margin:0}
+.cg-head p,.cg-detail-head p{font-size:12px;color:var(--ink3);line-height:1.5;margin:4px 0 0}
+.cg-legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--ink3)}.cg-legend span{display:flex;gap:4px;align-items:center}.cg-dot{display:inline-block;width:9px;height:9px;border-radius:3px}.cg-dot.normal{background:#DCECE7}.cg-dot.pay{background:#F4DBAD}.cg-dot.short{background:#EAA1A9}
+.cg-grid{display:grid;grid-template-columns:50px repeat(12,minmax(0,1fr));gap:4px;align-items:stretch}
+.cg-year-axis,.cg-month-axis{align-self:center;text-align:center;color:var(--ink3);font-weight:700;font-size:11px;font-variant-numeric:tabular-nums}.cg-year-axis{font-size:12px;text-align:left}
+.cg-cell{border:1px solid transparent;min-width:0;min-height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:6px;font-family:inherit;cursor:pointer;position:relative;line-height:1;font-variant-numeric:tabular-nums;padding:3px 0}.cg-cell.normal{background:#E7F1EE;color:#27695A}.cg-cell.pay{background:#F9E8C8;color:#805414}.cg-cell.short{background:#FBE1E5;color:#9F2635}.cg-cell.short.has-pay{border-bottom:3px solid #D59A42}.cg-cell[aria-pressed=true]{outline:2px solid #435ACD;outline-offset:1px;z-index:1}.cg-cell.empty{background:#F7F8FB;color:#B8C0CD;cursor:default}.cg-symbol{font-size:13px;font-weight:900}.cg-value{font-size:10px;font-weight:700;white-space:nowrap}.cg-inspect{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,3fr) auto;gap:12px;align-items:center;border:1px solid #DDE5F3;background:#F6F8FC;border-radius:10px;padding:12px;margin-top:12px}.cg-inspect-title{display:grid;gap:3px}.cg-inspect-title b{font-size:17px;letter-spacing:-.03em;color:var(--ink)}.cg-inspect-title span,.cg-inspect-title small{font-size:11px;color:var(--ink3);line-height:1.4}.cg-inspect-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cg-inspect-metrics div{display:grid;gap:5px;min-width:0}.cg-inspect-metrics span{font-size:11px;color:var(--ink3)}.cg-inspect-metrics b{font-size:15px;letter-spacing:-.03em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.cg-jump{border:0;background:#E1E8FA;color:#253D9B;border-radius:8px;padding:8px 10px;min-height:40px;font-size:12px;font-weight:800;cursor:pointer}
+.cg-pay-head{margin-top:20px}.cg-unit{font-size:11px;color:var(--ink3);font-weight:700}.cg-milestones table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:13px}.cg-milestones th,.cg-milestones td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line);line-height:1.45}.cg-milestones th:first-child{text-align:left;width:44%}.cg-milestones thead th{font-size:11px;color:var(--ink3);background:#F5F7FB}.cg-milestones tbody th{font-weight:600}.cg-milestones button{display:grid;gap:2px;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);font-family:inherit;min-height:36px;align-content:center;width:100%}.cg-milestones button span{font-size:11px;color:var(--ink3)}.cg-milestones button b{font-size:13px}.cg-milestones em{font-size:10px;font-style:normal;color:#9F2635}.cg-milestones tr.cg-tr-short{background:#FFF2F4}.cf-month{scroll-margin-top:95px}.cg-detail-head{margin-top:12px}
+@media(max-width:959.98px){.cf-glance{padding:12px;margin-top:10px}.cg-grid{grid-template-columns:34px repeat(12,minmax(0,1fr));gap:3px}.cg-year-axis{font-size:10px}.cg-month-axis{font-size:9px;letter-spacing:-.04em}.cg-cell{min-height:30px;border-radius:4px}.cg-value{display:none}.cg-symbol{font-size:12px}.cg-inspect{grid-template-columns:minmax(0,1fr);gap:9px;padding:10px}.cg-inspect-title{grid-template-columns:auto 1fr;align-items:center}.cg-inspect-title small{grid-column:1/-1}.cg-inspect-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.cg-inspect-metrics b{font-size:15px}.cg-jump{min-height:44px}.cg-head h3,.cg-detail-head h3{font-size:16px}.cg-milestones th,.cg-milestones td{padding:7px 4px;font-size:12px}.cg-milestones button b{font-size:12px}.cg-milestones button span{font-size:10px}.cg-milestones button{min-height:44px}}
+@media(max-width:360px){.cf-glance{padding:8px}.cg-grid{grid-template-columns:30px repeat(12,minmax(0,1fr));gap:2px}.cg-month-axis{font-size:8px}.cg-cell{min-height:28px}.cg-symbol{font-size:11px}.cg-milestones th,.cg-milestones td{font-size:11px}}
+.cg-short-label{display:block;color:#9F2635;font-size:10px;line-height:1.3}.cg-inspect{scroll-margin-top:95px}
 </style>
 </head>
 <body data-tab="home">
@@ -1239,6 +1252,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focu
         <div class="card span12 cashflow-card">
           <h2>한눈에 보는 현금흐름 <span class="cap">금액 단위: 만원</span></h2>
           <div id="cfSummary" class="cf-summary"></div>
+          <section class="cf-glance" aria-label="전체 자금 흐름 요약">
+            <div class="cg-head"><div><h3>43개월 자금 지도</h3><p>칸의 숫자는 월중 최저 잔고(만원)입니다. 작은 화면에서는 색과 기호로 표시하며, 월을 누르면 실제 금액을 확인할 수 있습니다.</p></div><div class="cg-legend"><span><i class="cg-dot normal"></i>정상</span><span><i class="cg-dot pay"></i>납부</span><span><i class="cg-dot short"></i>부족</span></div></div>
+            <div id="cfMap" class="cg-map"></div>
+            <div id="cfInspect" class="cg-inspect" aria-live="polite"></div>
+            <div class="cg-head cg-pay-head"><div><h3>중요 납부일만 모아보기</h3><p>현금 납부액과 거래 직후 잔고 · 부족이 처음 발생한 날도 포함</p></div><span class="cg-unit">만원</span></div>
+            <div id="cfMilestones" class="cg-milestones"></div>
+          </section>
+          <div class="cg-detail-head"><div><h3>월별 상세 내역</h3><p>필요한 연도만 펼쳐 확인하세요.</p></div></div>
           <p class="lead">월말에 돈이 남아도 월중에 잔고가 마이너스가 될 수 있습니다. 월중 최저 잔고가 0 미만이면 부족으로 표시합니다.</p>
           <div class="cf-toolbar">
             <div class="cf-filters" role="group" aria-label="월별 현금흐름 필터">
@@ -2359,9 +2380,47 @@ function renderYearFlow(out){
   }).join('');
 }
 
-var cfFilter='all', cfLast=null;
+var cfFilter='all', cfLast=null, cfSelected=null;
+function cfImportant(r){return r.events.some(function(e){return e.dir<0;});}
+function cfEventLabel(e){
+  if(e.kind==='contract')return '계약금';
+  if(e.kind==='mid')return (e.label.match(/중도금 \d+차/)||['중도금'])[0];
+  if(e.kind==='movein')return '잔금·입주';
+  return e.label;
+}
+function renderCashGlance(res){
+  var rows=res.rows, first=res.firstShortage;
+  if(!rows.some(function(r){return r.key===cfSelected;}))cfSelected=first?first.ym:(rows.find(cfImportant)||rows[0]).key;
+  var lookup={}, years=[];
+  rows.forEach(function(r){lookup[r.key]=r;var y=r.key.slice(0,4);if(years.indexOf(y)<0)years.push(y);});
+  function value(v){return plain(v);}
+  function color(v){return v<0?'cf-negative':'';}
+  var html='<div class="cg-grid" role="group" aria-label="연도별 월별 자금 상태"><span class="cg-year-axis">연도</span>';
+  for(var m=1;m<=12;m++)html+='<span class="cg-month-axis">'+m+'월</span>';
+  years.forEach(function(y){
+    html+='<span class="cg-year-axis">'+y+'</span>';
+    for(var m=1;m<=12;m++){
+      var key=y+'-'+String(m).padStart(2,'0'), r=lookup[key];
+      if(!r){html+='<span class="cg-cell empty" aria-hidden="true">·</span>';continue;}
+      var isPay=cfImportant(r), state=r.shortage?'short':isPay?'pay':'normal';
+      var desc=key+' '+(r.shortage?'부족':isPay?'납부':'정상')+' · 월말 '+won(r.balEnd)+' · 월중 최저 '+won(r.balMin);
+      html+='<button type="button" class="cg-cell '+state+(isPay?' has-pay':'')+'" data-cg-month="'+key+'" aria-pressed="'+(key===cfSelected)+'" aria-label="'+esc(desc)+'" title="'+esc(desc)+'"><span class="cg-symbol">'+(r.shortage?'!':isPay?'●':'·')+'</span><span class="cg-value">'+value(r.balMin)+'</span></button>';
+    }
+  });html+='</div>';
+  $('cfMap').innerHTML=html;
+  var selected=lookup[cfSelected];
+  var evs=selected.events.filter(function(e){return e.dir<0||e.kind!=='save';}).map(function(e){return e.day+'일 '+cfEventLabel(e);});
+  $('cfInspect').innerHTML='<div class="cg-inspect-title"><b>'+esc(cfSelected.replace('-','.'))+'</b><span class="'+(selected.shortage?'cf-negative':'')+'">'+(selected.shortage?'자금 부족':cfImportant(selected)?'납부 예정':'정상')+'</span><small>'+esc(evs.join(' · ')||'월 저축')+'</small></div><div class="cg-inspect-metrics">'+[['입금',signed(selected.inflow),'cf-positive'],['출금',signed(-selected.outflow),'cf-out'],['월말 잔고',value(selected.balEnd),color(selected.balEnd)],['월중 최저',value(selected.balMin),color(selected.balMin)]].map(function(x){return '<div><span>'+x[0]+'</span><b class="'+x[2]+'">'+x[1]+'</b></div>';}).join('')+'</div><button type="button" class="cg-jump" data-cg-jump="'+cfSelected+'">거래 상세 보기 →</button>';
+  var events=res.events.filter(function(e){return e.dir<0||e===first;});
+  $('cfMilestones').innerHTML='<table><thead><tr><th scope="col">일정</th><th scope="col">현금 출금</th><th scope="col">직후 잔고</th></tr></thead><tbody>'+events.map(function(e){
+    var short=e.after<0;
+    return '<tr class="'+(short?'cg-tr-short':'')+'"><th scope="row"><button type="button" data-cg-month="'+e.ym+'" aria-label="'+esc(e.ym+' '+cfEventLabel(e)+' 확인')+'"><span>'+esc(dateLabel(e.ym,e.day))+'</span><b>'+esc(cfEventLabel(e))+(e===first?' <em>최초 부족</em>':'')+'</b></button></th><td class="cf-out">'+(e.dir<0?'−'+value(e.amt):'—')+'</td><td class="'+color(e.after)+'"><b>'+value(e.after)+'</b>'+(short?'<small class="cg-short-label">부족</small>':'')+'</td></tr>';
+  }).join('')+'</tbody></table>';
+}
+
 function renderTable(res, resetYears){
   cfLast=res;
+  renderCashGlance(res);
   var root=$('tbl');
   var old={};
   if(!resetYears) Array.prototype.forEach.call(root.querySelectorAll('details.cf-year'),function(d){old[d.getAttribute('data-year')]=d.open;});
@@ -2395,7 +2454,7 @@ function renderTable(res, resetYears){
     var full=years[y], visible=selected.filter(function(r){return r.key.slice(0,4)===y;});
     if(!visible.length)return '';
     var yin=full.reduce(function(a,r){return a+r.inflow;},0),yout=full.reduce(function(a,r){return a+r.outflow;},0),end=full[full.length-1].balEnd;
-    var open=Object.prototype.hasOwnProperty.call(old,y)?old[y]:true;
+    var open=Object.prototype.hasOwnProperty.call(old,y)?old[y]:cfFilter!=='all';
     return '<details class="cf-year" data-year="'+y+'"'+(open?' open':'')+'><summary><div class="cf-year-title"><b>'+y+'년</b><span>'+visible.length+'개월 표시</span></div><div class="cf-year-totals">'+metric('연간 입금',signedAmt(yin),'cf-positive')+metric('연간 출금',signedAmt(-yout),'cf-out')+metric('연말·종료 잔고',plain(end),cls(end))+'</div></summary><div class="cf-months">'+visible.map(month).join('')+'</div></details>';
   }).join('');
   root.innerHTML=html||'<div class="cf-empty">'+(cfFilter==='short'?'부족한 달이 없습니다.':'해당 조건의 월이 없습니다.')+'</div>';
@@ -2536,6 +2595,22 @@ document.addEventListener('click', function(e){
   var t = e.target;
   function up(sel){ return t.closest ? t.closest(sel) : null; }
 
+  var cgMonth=up('[data-cg-month]');
+  if(cgMonth&&cfLast){
+    var key=cgMonth.getAttribute('data-cg-month');cfSelected=key;renderCashGlance(cfLast);
+    var newButton=$('cfMap').querySelector('[data-cg-month="'+key+'"]');
+    if(newButton){try{newButton.focus({preventScroll:true});}catch(err){newButton.focus();}}
+    if(cgMonth.closest('#cfMilestones')&&$('cfInspect').scrollIntoView)$('cfInspect').scrollIntoView({block:'nearest'});
+    return;
+  }
+  var cgJump=up('[data-cg-jump]');
+  if(cgJump&&cfLast){
+    var key=cgJump.getAttribute('data-cg-jump');
+    cfFilter='all';renderTable(cfLast,true);
+    var target=$('tbl').querySelector('[data-month="'+key+'"]');
+    if(target){target.closest('details.cf-year').open=true;target.querySelector('details.cf-events').open=true;target.setAttribute('tabindex','-1');try{target.focus({preventScroll:true});}catch(err){target.focus();}if(target.scrollIntoView)target.scrollIntoView({block:'start'});}
+    return;
+  }
   var cfBtn=up('[data-cf-filter]');
   if(cfBtn&&cfLast){cfFilter=cfBtn.getAttribute('data-cf-filter');renderTable(cfLast,true);return;}
   var cfToggle=up('#cfExpand,#cfCollapse');
