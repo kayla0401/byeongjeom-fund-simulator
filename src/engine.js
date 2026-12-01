@@ -68,7 +68,7 @@
 
   var START = { y: 2026, m: 12 };
   var END = { y: 2030, m: 6 };
-  var MAX_MONTHLY = 1000;     /* 월 저축 설정 상한(만원) — 역산 상한 */
+  var MAX_MONTHLY = 5000;     /* 월 저축 설정 상한(만원) — 역산 상한 */
   var EPS = 1e-6;
 
   /* ── 입력 스키마 ─────────────────────────────────────────────────────────── */
@@ -79,7 +79,7 @@
     deposit: { t: 'num', min: 0, max: 30000, step: 100 },
     depositYM: { t: 'month' },
     extra: { t: 'num', min: 0, max: 10000, step: 100 },
-    monthly: { t: 'num', min: 0, max: 1000, step: 10 },
+    monthly: { t: 'num', min: 0, max: 5000, step: 1 },
     salaryDay: { t: 'num', min: 1, max: 28, step: 1 },
     bonus: { t: 'num', min: 0, max: 5000, step: 100 },
     bonus2030: { t: 'bool' },
@@ -561,20 +561,20 @@
 
   /* ── 전체 판정 ───────────────────────────────────────────────────────────── */
   function verdict(s, c, res, extra) {
-    if (res.firstShortage) {
-      return {
-        status: 'short', label: '자금 부족',
-        reasons: ['최초 부족 ' + res.firstShortage.ym + ' (' + res.firstShortage.label + ')'],
-        firstShortage: res.firstShortage,
-        minBal: res.minBal
-      };
-    }
     var reasons = [];
     if (c.midLoan > 0) reasons.push('중도금 집단대출 ' + wonText(c.midLoan) + ' 실행 가정');
     if (c.fundLoan > 0) reasons.push('주택도시기금 융자 ' + wonText(c.fundLoan) + ' 병용·승계 확인 필요');
     if (c.balLoan > 0) reasons.push('입주 잔금대출 ' + wonText(c.balLoan) + ' 승인 가정');
     if (s.firstHome) reasons.push('생애최초 감면이 입주 시 적용된다는 가정');
     if (num(s.extra) > 0) reasons.push('계약 전 추가 조달 ' + wonText(num(s.extra)) + ' 확보 가정');
+    if (res.firstShortage) {
+      return {
+        status: 'short', label: '자금 부족',
+        reasons: ['최초 부족 ' + res.firstShortage.ym + ' (' + res.firstShortage.label + ')'].concat(reasons),
+        firstShortage: res.firstShortage,
+        minBal: res.minBal
+      };
+    }
     if (reasons.length) return { status: 'cond', label: '조건부 충족', reasons: reasons, minBal: res.minBal };
     return { status: 'ok', label: '자금 충족(가정상)', reasons: ['대출 없이 자체 자금으로 충당'], minBal: res.minBal };
   }
