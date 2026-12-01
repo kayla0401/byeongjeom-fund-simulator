@@ -2382,7 +2382,7 @@ function renderTable(res, resetYears){
   function metric(name,value,cl){return '<div class="cf-metric '+(cl||'')+'"><span>'+name+'</span><b>'+value+'</b></div>';}
   function tag(e){
     var names={contract:'계약금',movein:'잔금·입주',deposit:'보증금 회수',extra:'추가 조달',bonus:'보너스'};
-    var name=e.kind==='mid'?(e.label.match(/중도금 \\d+차/)||['중도금'])[0]:names[e.kind];
+    var name=e.kind==='mid'?(e.label.match(/중도금 \d+차/)||['중도금'])[0]:names[e.kind];
     return name?'<span class="cf-tag '+(e.dir<0?'cf-tag-pay':'cf-tag-in')+'">'+esc(name)+'</span>':'';
   }
   function month(r){
